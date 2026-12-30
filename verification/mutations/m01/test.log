@@ -1,0 +1,23 @@
+passed=0/1 seed=382013
+test_14_frozen_high (__main__.Contract.test_14_frozen_high) ... FAIL
+
+======================================================================
+FAIL: test_14_frozen_high (__main__.Contract.test_14_frozen_high)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 149, in test_14_frozen_high
+    self.verify(self.ask('begin'),state(2))
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: {'cursor': 0, 'days': [], 'done': False, 'high': 3} != {'high': 2, 'cursor': 0, 'done': False, 'days': []}
+- {'cursor': 0, 'days': [], 'done': False, 'high': 3}
+?                                                  ^
+
++ {'cursor': 0, 'days': [], 'done': False, 'high': 2}
+?                                                  ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.509s
+
+FAILED (failures=1)

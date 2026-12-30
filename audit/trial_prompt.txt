@@ -1,0 +1,346 @@
+<|im_start|>system
+You are a Python engineer implementing a database migration. Return a single Python code block, no commentary.<|im_end|>
+<|im_start|>user
+Solve this full task. You have one attempt. Input files follow.
+
+## instruction.md
+# Night close · migrate a live settlement journal
+
+You own a working Python 3.12 settlement service in /workspace/app. Finance wants
+to route reads one settlement day at a time without losing late reversals or
+taking ingestion offline for a full copy. Upgrade the application in place.
+Keep the 12 regressions passing. Use only Python's standard library and durable
+SQLite state. No network. Do not change the tests. A new interpreter opens the
+same file for **each** request. Two workers may race. Reach correctness through
+short atomic units of work, not a process lock held across requests.
+
+## Wire contract
+
+Run `python app/cli.py FILE` from /workspace. Supply one JSON object on stdin.
+Write one JSON value to stdout. Exit 0 on success. Invalid transitions and
+rejected batches exit 2 with a JSON object containing an error string and leave
+no partial state. Inputs are generated locally. For example, on a fresh DB:
+
+```sh
+echo '{"op":"init"}' | python app/cli.py demo.db
+echo '{"op":"post","rows":[{"event":"p1","day":"2026-06-01","currency":"USD","amount":"0.29"}]}' | python app/cli.py demo.db
+echo '{"op":"report"}' | python app/cli.py demo.db
+```
+
+The last response is [["2026-06-01","USD",1,29]]. Keep init idempotent,
+post (including parent checks, idempotency and cumulative refund limits),
+detail (always the original journal, ordered by seq), report and the existing
+daily CSV export. A negative amount references a positive event in the same
+currency. Use the row's supplied settlement day even for a late correction.
+Assignments of seq are increasing, not necessarily contiguous. Existing v1
+files were initialized before the upgrade. Do not rewrite or drop journal.
+The original REAL values represent exact two-place inputs. Recover their
+decimal value before conversion to integer cents. Do not truncate binary floats.
+
+## M1 — freeze a source boundary
+
+Add op begin. Start online migration from an existing file, recording the
+current maximum journal seq as high (zero if empty). Repeat begin returns the
+existing status, even after more writes or a restart. There is only one job.
+Both begin and op status return exactly:
+`{"high":3,"cursor":0,"done":false,"days":[]}` for a three-payment fresh job.
+Cursor is the last copied source seq within high, initially 0. Done means
+the entire bounded prefix has been committed, including the initially empty
+case. Days are the sorted canary set or ["*"] for all. Other migration commands
+before begin must fail. Until begin the old service behaves as before.
+
+## M2 — durable day books and online writes
+
+Op step takes integer limit in [1,5000], rejects bool and returns status.
+Read at most limit source records above the checkpoint and at or below high,
+ordered by (seq,event). Persist the source position and all copies as one
+transaction. Never rescan a committed page. A completed step is a no-op.
+Implement the migration entry points in app/migration/backfill.py.
+
+Each nonempty day D has a SQLite table book_YYYYMMDD in the same file,
+with named columns seq (integer primary key), event (unique), day, currency,
+cents (integer), parent (nullable event text). These physical books are
+also consumed directly by finance. Do not substitute views or one table.
+A copied row keeps the source identity. Multiple workers must never
+duplicate a row. From begin onward every successful post also materializes
+the new rows in their books, even while copying, after cutover, and after
+rollback. Repeated requests cannot resurrect or duplicate money. A failed
+book write must roll back both sides. A trigger abort or database error must
+be handled as a rejected operation. A subsequent retry must work.
+
+## M3 — reconcile and correct
+
+Op reconcile is read-only. Compare every source record against every physical
+book. Return exactly {"missing":N,"extra":N,"changed":N,"groups":[...]}.
+A missing or extra identity means (physical book day,seq) exists only on
+one side. Changed counts shared identities with different event, stored day,
+currency, cents or parent. Before completion, uncopied rows count as missing.
+Groups are sorted [ISO day,currency,book count minus source count,
+book cents minus source cents] over the union of keys, **including zero
+differences**. Group the book side by its physical day. Do not let offsetting
+errors hide a mismatch. Op repair, allowed only after completion, restores
+the books from journal atomically, including absent or unexpected rows,
+without touching the originals, checkpoint or routing. Return the resulting
+reconciliation. Repetition must be safe.
+
+## M4 — canary, full cutover and rollback
+
+Op route takes days, either [] (rollback), ["*"] (all days including future
+ones) or a list of distinct canonical ISO dates present in the journal. Reject
+unknown dates, mixed wildcard or duplicate entries. Every nonempty selection
+requires done and a clean global row-level reconciliation in the same
+transaction. Rollback is always available after begin, even with drift.
+Return the status. Op report reads the selected days from books, other days
+from journal. Deliberate external book drift must be visible on selected days
+until repaired or rolled back. Reports are sorted [day,currency,count,cents].
+No silent fallback on bad book rows. Preserve exact cents and independent
+currencies across restarts. No external queues or wall-clock dependencies.
+
+## Operating envelope
+
+Support at least 100,000 payments over seven days and two currencies, copy in
+100 pages of 1,000, stop after page 37, accept 17 late refunds, resume and
+reconcile 100,017 entries. Expect different keys, dates, amounts, sizes,
+injected transaction failures, competing workers and post-cutover corrections.
+The same DB passes through the phases. Run the original suite with
+`python -m unittest discover -s tests_baseline`. Submit your changed app only.
+
+## environment/app/cli.py
+"""One JSON request per process. Each invocation reopens the database."""
+import json
+import sqlite3
+import sys
+
+import journal
+import reports
+from store import atomic, connection, init_db
+
+
+def dispatch(db, req):
+    op = req['op']
+    if op == 'init':
+        init_db(db)
+        return {'ok':True}
+    with atomic(db):
+        if op == 'post':
+            return journal.post(db, req['rows'])
+        if op == 'report':
+            return reports.report(db)
+        if op == 'detail':
+            return [dict(row) for row in db.execute('SELECT * FROM journal ORDER BY seq')]
+        raise ValueError('unknown operation')
+
+
+if __name__ == '__main__':
+    try:
+        with connection(sys.argv[1]) as db:
+            print(json.dumps(dispatch(db,json.load(sys.stdin)),sort_keys=True))
+    except (ValueError, TypeError, KeyError, sqlite3.Error) as exc:
+        print(json.dumps({'error':str(exc)}))
+        sys.exit(2)
+
+## environment/app/journal.py
+"""Legacy processor feed. Values arrive as decimal strings, with two minor places."""
+import re
+from datetime import date
+from decimal import Decimal
+
+
+def cents(value):
+    return int(Decimal(str(value)) * 100)
+
+
+def validate(row):
+    event, day, currency, amount = (row[k] for k in ('event','day','currency','amount'))
+    parent = row.get('parent')
+    if not isinstance(event, str) or not re.fullmatch(r'[A-Za-z0-9_.:-]{1,64}',event):
+        raise ValueError('event')
+    if date.fromisoformat(day).isoformat() != day or currency not in ('USD','EUR'):
+        raise ValueError('calendar or currency')
+    if not isinstance(amount,str) or not re.fullmatch(r'-?(0|[1-9][0-9]{0,8})\.[0-9]{2}',amount):
+        raise ValueError('amount')
+    n = cents(amount)
+    if not n or (parent is None) != (n > 0):
+        raise ValueError('direction')
+    return event,day,currency,n,parent
+
+
+def post(db, rows):
+    inserted = 0
+    for raw in rows:
+        event,day,currency,n,parent = validate(raw)
+        old = db.execute('SELECT * FROM journal WHERE event=?',(event,)).fetchone()
+        if old:
+            if (old['day'],old['currency'],cents(old['amount']),old['parent']) != (day,currency,n,parent):
+                raise ValueError('event conflict')
+            continue
+        if parent is not None:
+            source = db.execute('SELECT * FROM journal WHERE event=?',(parent,)).fetchone()
+            if not source or source['parent'] is not None or source['currency'] != currency:
+                raise ValueError('unknown payment')
+            returned = sum(cents(r[0]) for r in db.execute('SELECT amount FROM journal WHERE parent=?',(parent,)))
+            if cents(source['amount']) + returned + n < 0:
+                raise ValueError('excess refund')
+        db.execute('INSERT INTO journal(event,day,currency,amount,parent) VALUES (?,?,?,?,?)',
+                   (event,day,currency,n/100,parent))
+        inserted += 1
+    return {'inserted':inserted}
+
+## environment/app/migration/__init__.py
+"""One-off extracts used by the finance operations team."""
+
+## environment/app/migration/backfill.py
+"""Legacy daily export for manual reconciliation. No retained copy."""
+import csv
+from journal import cents
+
+
+def export_day(db, day, stream):
+    writer = csv.writer(stream)
+    writer.writerow(['event','currency','cents','parent'])
+    query = 'SELECT * FROM journal WHERE day=? ORDER BY seq'
+    for row in db.execute(query,(day,)):
+        writer.writerow([row['event'],row['currency'],cents(row['amount']),row['parent']])
+
+## environment/app/reports.py
+"""End-of-day settlement export in integer minor units."""
+from journal import cents
+
+
+def aggregate(rows):
+    groups = {}
+    for day,currency,n in rows:
+        item = groups.setdefault((day,currency),[0,0])
+        item[0] += 1
+        item[1] += n
+    return [[*key,*groups[key]] for key in sorted(groups)]
+
+
+def report(db):
+    rows = db.execute('SELECT day,currency,amount FROM journal')
+    return aggregate((d,c,cents(x)) for d,c,x in rows)
+
+## environment/app/store.py
+"""Durable connections for a single settlement file."""
+import sqlite3
+from contextlib import contextmanager
+
+
+def init_db(db):
+    db.execute('PRAGMA journal_mode=WAL')
+    db.executescript("""
+    CREATE TABLE IF NOT EXISTS journal(
+        seq INTEGER PRIMARY KEY AUTOINCREMENT, event TEXT UNIQUE NOT NULL,
+        day TEXT NOT NULL, currency TEXT NOT NULL, amount REAL NOT NULL,
+        parent TEXT REFERENCES journal(event)
+    );
+    CREATE INDEX IF NOT EXISTS by_parent ON journal(parent);
+    CREATE INDEX IF NOT EXISTS by_day ON journal(day,currency);
+    """)
+
+
+@contextmanager
+def connection(path):
+    db = sqlite3.connect(path, isolation_level=None, timeout=20)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys=ON")
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+@contextmanager
+def atomic(db):
+    db.execute('BEGIN IMMEDIATE')
+    try:
+        yield
+        db.commit()
+    except BaseException:
+        db.rollback()
+        raise
+
+## environment/tests_baseline/test_v1.py
+"""Original customer-facing contract. Uses only the public process boundary."""
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+APP = Path(__file__).resolve().parents[1] / 'app' / 'cli.py'
+
+
+def payment(event='p', amount='10.01', **extra):
+    return dict(dict(event=event,day='2026-04-30',currency='USD',amount=amount),**extra)
+
+
+class History(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name)/'ledger.db'
+        self.ask('init')
+
+    def ask(self, op, rc=0, **params):
+        proc = subprocess.run([sys.executable,'-B',str(APP),str(self.path)],text=True,
+                              input=json.dumps(dict(op=op,**params)),capture_output=True,timeout=30)
+        self.assertEqual(proc.returncode,rc,proc.stderr)
+        return json.loads(proc.stdout)
+
+    def post(self,*rows,rc=0):
+        return self.ask('post',rc,rows=rows)
+
+    def test_empty(self):
+        self.assertEqual(self.ask('report'),[])
+
+    def test_reopen(self):
+        self.post(payment())
+        self.ask('init')
+        self.assertEqual(self.ask('detail')[0]['seq'],1)
+
+    def test_prices(self):
+        self.post(payment('a','0.29'),payment('b','1.15'))
+        self.assertEqual(self.ask('report'),[['2026-04-30','USD',2,144]])
+
+    def test_repeat(self):
+        self.assertEqual(self.post(payment(),payment()),{'inserted':1})
+        self.assertEqual(self.post(payment()),{'inserted':0})
+
+    def test_conflict(self):
+        self.post(payment())
+        self.assertIn('error',self.post(payment(amount='1.01'),rc=2))
+
+    def test_refund(self):
+        self.post(payment(),payment('r','-3.00',parent='p'))
+        self.assertEqual(self.ask('report')[0][-1],701)
+
+    def test_limit(self):
+        self.post(payment(),payment('r','-6.00',parent='p'))
+        self.post(payment('s','-4.02',parent='p'),rc=2)
+        self.assertEqual(len(self.ask('detail')),2)
+
+    def test_missing(self):
+        self.post(payment('r','-3.00',parent='missing'),rc=2)
+
+    def test_currency(self):
+        self.post(payment())
+        self.post(payment('r','-1.00',currency='EUR',parent='p'),rc=2)
+
+    def test_rollback(self):
+        self.post(payment(),payment('bad','1.001'),rc=2)
+        self.assertEqual(self.ask('detail'),[])
+
+    def test_calendar(self):
+        self.post(payment(day='2026-02-29'),rc=2)
+
+    def test_sorted(self):
+        self.post(payment(),payment('b',currency='EUR'),payment('c',day='2026-04-01'))
+        self.assertEqual(self.ask('report'),[['2026-04-01','USD',1,1001],
+                                            ['2026-04-30','EUR',1,1001],
+                                            ['2026-04-30','USD',1,1001]])
+
+Your response will be appended to app/migration/backfill.py. For this evaluation you have the following integration hook: cli.dispatch calls handle(db, req) for every non-init request immediately inside the existing atomic block. Return a JSON-serializable value, or return NotImplemented to defer to the original dispatcher. Use ValueError for rejected operations. Keep the current journal and database helpers. Implement all the new commands and any required changes to post or report through this hook. Use sqlite3 SQL, import journal and reports as needed. No file or network I/O. Output only the Python source for this addition in a single fenced code block. Do not repeat input files.<|im_end|>
+<|im_start|>assistant
+```python

@@ -1,0 +1,8982 @@
+{
+ "seed": 382013,
+ "total": 36,
+ "passed": 36,
+ "failed": [],
+ "cases": {
+  "test_01_empty": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": []
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [],
+     "actual": []
+    }
+   ],
+   "passed": true
+  },
+  "test_02_preserve_init": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "detail"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      {
+       "amount": 10.0,
+       "currency": "USD",
+       "day": "2026-04-02",
+       "event": "a",
+       "parent": null,
+       "seq": 1
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [
+      {
+       "seq": 1,
+       "event": "a",
+       "day": "2026-04-02",
+       "currency": "USD",
+       "amount": 10.0,
+       "parent": null
+      }
+     ],
+     "actual": [
+      {
+       "amount": 10.0,
+       "currency": "USD",
+       "day": "2026-04-02",
+       "event": "a",
+       "parent": null,
+       "seq": 1
+      }
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_03_minor_rounding": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "x",
+        "amount": "0.29",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "y",
+        "amount": "1.15",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      [
+       "2026-04-02",
+       "USD",
+       2,
+       144
+      ]
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [
+      [
+       "2026-04-02",
+       "USD",
+       2,
+       144
+      ]
+     ],
+     "actual": [
+      [
+       "2026-04-02",
+       "USD",
+       2,
+       144
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_04_idempotency": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 0
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "inserted": 1
+     },
+     "actual": {
+      "inserted": 1
+     }
+    },
+    {
+     "expected": {
+      "inserted": 0
+     },
+     "actual": {
+      "inserted": 0
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_05_reuse_conflict": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "11.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "event conflict"
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      [
+       "2026-04-02",
+       "USD",
+       1,
+       1000
+      ]
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [
+      [
+       "2026-04-02",
+       "USD",
+       1,
+       1000
+      ]
+     ],
+     "actual": [
+      [
+       "2026-04-02",
+       "USD",
+       1,
+       1000
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_06_partial_refund": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "r",
+        "amount": "-2.11",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": "a"
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      [
+       "2026-04-02",
+       "USD",
+       2,
+       789
+      ]
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [
+      [
+       "2026-04-02",
+       "USD",
+       2,
+       789
+      ]
+     ],
+     "actual": [
+      [
+       "2026-04-02",
+       "USD",
+       2,
+       789
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_07_over_refund": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "r",
+        "amount": "-9.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": "a"
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "s",
+        "amount": "-1.01",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": "a"
+       }
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "excess refund"
+     }
+    },
+    {
+     "input": {
+      "op": "detail"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      {
+       "amount": 10.0,
+       "currency": "USD",
+       "day": "2026-04-02",
+       "event": "a",
+       "parent": null,
+       "seq": 1
+      },
+      {
+       "amount": -9.0,
+       "currency": "USD",
+       "day": "2026-04-02",
+       "event": "r",
+       "parent": "a",
+       "seq": 2
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": 2,
+     "actual": 2
+    }
+   ],
+   "passed": true
+  },
+  "test_08_unknown_parent": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "r",
+        "amount": "-1.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": "ghost"
+       }
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "unknown payment"
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": []
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [],
+     "actual": []
+    }
+   ],
+   "passed": true
+  },
+  "test_09_fx_rejected": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "r",
+        "amount": "-1.00",
+        "day": "2026-04-02",
+        "currency": "EUR",
+        "parent": "a"
+       }
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "unknown payment"
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_10_atomic_batch": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "x",
+        "amount": "1.111",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "amount"
+     }
+    },
+    {
+     "input": {
+      "op": "detail"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": []
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [],
+     "actual": []
+    }
+   ],
+   "passed": true
+  },
+  "test_11_date": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2025-02-29",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "day is out of range for month"
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": []
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [],
+     "actual": []
+    }
+   ],
+   "passed": true
+  },
+  "test_12_group_order": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "b",
+        "amount": "2.30",
+        "day": "2026-04-03",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "c",
+        "amount": "2.40",
+        "day": "2026-04-02",
+        "currency": "EUR",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 3
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      [
+       "2026-04-02",
+       "EUR",
+       1,
+       240
+      ],
+      [
+       "2026-04-02",
+       "USD",
+       1,
+       1000
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       230
+      ]
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [
+      [
+       "2026-04-02",
+       "EUR",
+       1,
+       240
+      ],
+      [
+       "2026-04-02",
+       "USD",
+       1,
+       1000
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       230
+      ]
+     ],
+     "actual": [
+      [
+       "2026-04-02",
+       "EUR",
+       1,
+       240
+      ],
+      [
+       "2026-04-02",
+       "USD",
+       1,
+       1000
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       230
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_13_before_begin": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1,
+      "days": []
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "migration not started"
+     }
+    },
+    {
+     "input": {
+      "op": "status",
+      "limit": 1,
+      "days": []
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "migration not started"
+     }
+    },
+    {
+     "input": {
+      "op": "reconcile",
+      "limit": 1,
+      "days": []
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "migration not started"
+     }
+    },
+    {
+     "input": {
+      "op": "repair",
+      "limit": 1,
+      "days": []
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "migration not started"
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "limit": 1,
+      "days": []
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "migration not started"
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_14_frozen_high": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "0.04",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "c",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "status"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "high": 2,
+      "cursor": 0,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "expected": {
+      "high": 2,
+      "cursor": 0,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "expected": {
+      "high": 2,
+      "cursor": 0,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_15_zero_source": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": true,
+      "high": 0
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": true,
+      "high": 0
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "high": 0,
+      "cursor": 0,
+      "done": true,
+      "days": []
+     },
+     "actual": {
+      "cursor": 0,
+      "days": [],
+      "done": true,
+      "high": 0
+     }
+    },
+    {
+     "expected": {
+      "high": 0,
+      "cursor": 0,
+      "done": true,
+      "days": []
+     },
+     "actual": {
+      "cursor": 0,
+      "days": [],
+      "done": true,
+      "high": 0
+     }
+    },
+    {
+     "expected": [
+      [
+       1
+      ]
+     ],
+     "actual": [
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "expected": [
+      [
+       "a",
+       1000
+      ]
+     ],
+     "actual": [
+      [
+       "a",
+       1000
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_16_sparse_ids": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "c",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 3
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 30
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 2
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 11,
+      "days": [],
+      "done": false,
+      "high": 30
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 30,
+      "days": [],
+      "done": true,
+      "high": 30
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "high": 30,
+      "cursor": 11,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 11,
+      "days": [],
+      "done": false,
+      "high": 30
+     }
+    },
+    {
+     "expected": {
+      "high": 30,
+      "cursor": 30,
+      "done": true,
+      "days": []
+     },
+     "actual": {
+      "cursor": 30,
+      "days": [],
+      "done": true,
+      "high": 30
+     }
+    },
+    {
+     "expected": [
+      [
+       1
+      ],
+      [
+       11
+      ],
+      [
+       30
+      ]
+     ],
+     "actual": [
+      [
+       1
+      ],
+      [
+       11
+      ],
+      [
+       30
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_17_invalid_page": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 1
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 0
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "page size"
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": -1
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "page size"
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": true
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "page size"
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1.5
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "page size"
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 5001
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "page size"
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 5000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 1,
+      "days": [],
+      "done": true,
+      "high": 1
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "high": 1,
+      "cursor": 1,
+      "done": true,
+      "days": []
+     },
+     "actual": {
+      "cursor": 1,
+      "days": [],
+      "done": true,
+      "high": 1
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_18_page_boundary": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "c",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 3
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 3
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 2
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [],
+      "done": false,
+      "high": 3
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 2
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 3,
+      "days": [],
+      "done": true,
+      "high": 3
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 2
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 3,
+      "days": [],
+      "done": true,
+      "high": 3
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "high": 3,
+      "cursor": 2,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 2,
+      "days": [],
+      "done": false,
+      "high": 3
+     }
+    },
+    {
+     "expected": {
+      "high": 3,
+      "cursor": 3,
+      "done": true,
+      "days": []
+     },
+     "actual": {
+      "cursor": 3,
+      "days": [],
+      "done": true,
+      "high": 3
+     }
+    },
+    {
+     "expected": {
+      "high": 3,
+      "cursor": 3,
+      "done": true,
+      "days": []
+     },
+     "actual": {
+      "cursor": 3,
+      "days": [],
+      "done": true,
+      "high": 3
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_19_parallel_page": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "bytes": 1652,
+      "sha256": "877ff7c1d97172cf4b97716a0a2b293e40198c6edf33124471bf97d1668d64bb"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 20
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 20
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 5
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 5,
+      "days": [],
+      "done": false,
+      "high": 20
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 5
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 10,
+      "days": [],
+      "done": false,
+      "high": 20
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [
+      5,
+      10
+     ],
+     "actual": [
+      5,
+      10
+     ]
+    },
+    {
+     "expected": [
+      [
+       10
+      ]
+     ],
+     "actual": [
+      [
+       10
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_20_trigger_rollback": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "c",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 3
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 3
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 1,
+      "days": [],
+      "done": false,
+      "high": 3
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 2
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "test page"
+     }
+    },
+    {
+     "input": {
+      "op": "status"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 1,
+      "days": [],
+      "done": false,
+      "high": 3
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 2
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 3,
+      "days": [],
+      "done": true,
+      "high": 3
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "high": 3,
+      "cursor": 1,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 1,
+      "days": [],
+      "done": false,
+      "high": 3
+     }
+    },
+    {
+     "expected": [
+      [
+       1
+      ]
+     ],
+     "actual": [
+      [
+       1
+      ]
+     ]
+    },
+    {
+     "expected": {
+      "high": 3,
+      "cursor": 3,
+      "done": true,
+      "days": []
+     },
+     "actual": {
+      "cursor": 3,
+      "days": [],
+      "done": true,
+      "high": 3
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_21_online_rollback": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 1
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 500
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 1,
+      "days": [],
+      "done": true,
+      "high": 1
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "b",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "test write"
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "b",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [
+      [
+       "a"
+      ]
+     ],
+     "actual": [
+      [
+       "a"
+      ]
+     ]
+    },
+    {
+     "expected": {
+      "inserted": 1
+     },
+     "actual": {
+      "inserted": 1
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_22_exact_books": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "p",
+        "amount": "1.15",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "x",
+        "amount": "0.29",
+        "day": "2026-04-03",
+        "currency": "EUR",
+        "parent": null
+       },
+       {
+        "event": "r",
+        "amount": "-0.29",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": "p"
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 3
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 3
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 500
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 3,
+      "days": [],
+      "done": true,
+      "high": 3
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [
+      [
+       1,
+       "p",
+       "2026-04-02",
+       "USD",
+       115,
+       null
+      ],
+      [
+       3,
+       "r",
+       "2026-04-02",
+       "USD",
+       -29,
+       "p"
+      ]
+     ],
+     "actual": [
+      [
+       1,
+       "p",
+       "2026-04-02",
+       "USD",
+       115,
+       null
+      ],
+      [
+       3,
+       "r",
+       "2026-04-02",
+       "USD",
+       -29,
+       "p"
+      ]
+     ]
+    },
+    {
+     "expected": [
+      [
+       29,
+       "integer",
+       "EUR"
+      ]
+     ],
+     "actual": [
+      [
+       29,
+       "integer",
+       "EUR"
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_23_late_replay": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "10.00",
+        "day": "2026-04-03",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 1,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "credit",
+        "amount": "-1.23",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": "a"
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "credit",
+        "amount": "-1.23",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": "a"
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 0
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 3
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      [
+       "2026-04-02",
+       "USD",
+       2,
+       877
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       1000
+      ]
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "inserted": 0
+     },
+     "actual": {
+      "inserted": 0
+     }
+    },
+    {
+     "expected": [
+      [
+       -123
+      ]
+     ],
+     "actual": [
+      [
+       -123
+      ]
+     ]
+    },
+    {
+     "expected": {
+      "high": 2,
+      "cursor": 2,
+      "done": true,
+      "days": []
+     },
+     "actual": {
+      "cursor": 2,
+      "days": [],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "expected": [
+      [
+       "2026-04-02",
+       "USD",
+       2,
+       877
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       1000
+      ]
+     ],
+     "actual": [
+      [
+       "2026-04-02",
+       "USD",
+       2,
+       877
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       1000
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_24_partial_difference": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "10.00",
+        "day": "2026-04-03",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 1,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "reconcile"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "changed": 0,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        -1,
+        -1000
+       ]
+      ],
+      "missing": 1
+     }
+    },
+    {
+     "input": {
+      "op": "repair"
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "still copying"
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "missing": 1,
+      "extra": 0,
+      "changed": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        -1,
+        -1000
+       ]
+      ]
+     },
+     "actual": {
+      "changed": 0,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        -1,
+        -1000
+       ]
+      ],
+      "missing": 1
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_25_offsets_hide_drift": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 500
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "reconcile"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "changed": 2,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ]
+      ],
+      "missing": 0
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "*"
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "books out of balance"
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "missing": 0,
+      "extra": 0,
+      "changed": 2,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ]
+      ]
+     },
+     "actual": {
+      "changed": 2,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ]
+      ],
+      "missing": 0
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_26_parent_identity": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "r",
+        "amount": "-1.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": "a"
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 3
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 3
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 500
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 3,
+      "days": [],
+      "done": true,
+      "high": 3
+     }
+    },
+    {
+     "input": {
+      "op": "reconcile"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "changed": 1,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ]
+      ],
+      "missing": 0
+     }
+    },
+    {
+     "input": {
+      "op": "repair"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "changed": 0,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ]
+      ],
+      "missing": 0
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": 1,
+     "actual": 1
+    },
+    {
+     "expected": [
+      [
+       "a"
+      ]
+     ],
+     "actual": [
+      [
+       "a"
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_27_extra_and_missing": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "0.29",
+        "day": "2026-04-03",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 500
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "reconcile"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "changed": 0,
+      "extra": 1,
+      "groups": [
+       [
+        "2026-04-02",
+        "EUR",
+        1,
+        39
+       ],
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        -1,
+        -29
+       ]
+      ],
+      "missing": 1
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "2026-04-02"
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "books out of balance"
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "missing": 1,
+      "extra": 1,
+      "changed": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "EUR",
+        1,
+        39
+       ],
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        -1,
+        -29
+       ]
+      ]
+     },
+     "actual": {
+      "changed": 0,
+      "extra": 1,
+      "groups": [
+       [
+        "2026-04-02",
+        "EUR",
+        1,
+        39
+       ],
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        -1,
+        -29
+       ]
+      ],
+      "missing": 1
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_28_repair_replay": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "0.29",
+        "day": "2026-04-03",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 500
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "2026-04-02"
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [
+       "2026-04-02"
+      ],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "detail"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      {
+       "amount": 10.0,
+       "currency": "USD",
+       "day": "2026-04-02",
+       "event": "a",
+       "parent": null,
+       "seq": 1
+      },
+      {
+       "amount": 0.29,
+       "currency": "USD",
+       "day": "2026-04-03",
+       "event": "b",
+       "parent": null,
+       "seq": 2
+      }
+     ]
+    },
+    {
+     "input": {
+      "op": "repair"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "changed": 0,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        0,
+        0
+       ]
+      ],
+      "missing": 0
+     }
+    },
+    {
+     "input": {
+      "op": "repair"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "changed": 0,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        0,
+        0
+       ]
+      ],
+      "missing": 0
+     }
+    },
+    {
+     "input": {
+      "op": "status"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [
+       "2026-04-02"
+      ],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "detail"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      {
+       "amount": 10.0,
+       "currency": "USD",
+       "day": "2026-04-02",
+       "event": "a",
+       "parent": null,
+       "seq": 1
+      },
+      {
+       "amount": 0.29,
+       "currency": "USD",
+       "day": "2026-04-03",
+       "event": "b",
+       "parent": null,
+       "seq": 2
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "missing": 0,
+      "extra": 0,
+      "changed": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        0,
+        0
+       ]
+      ]
+     },
+     "actual": {
+      "changed": 0,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        0,
+        0
+       ]
+      ],
+      "missing": 0
+     }
+    },
+    {
+     "expected": {
+      "missing": 0,
+      "extra": 0,
+      "changed": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        0,
+        0
+       ]
+      ]
+     },
+     "actual": {
+      "changed": 0,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        0,
+        0
+       ]
+      ],
+      "missing": 0
+     }
+    },
+    {
+     "expected": {
+      "high": 2,
+      "cursor": 2,
+      "done": true,
+      "days": [
+       "2026-04-02"
+      ]
+     },
+     "actual": {
+      "cursor": 2,
+      "days": [
+       "2026-04-02"
+      ],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "expected": [
+      {
+       "amount": 10.0,
+       "currency": "USD",
+       "day": "2026-04-02",
+       "event": "a",
+       "parent": null,
+       "seq": 1
+      },
+      {
+       "amount": 0.29,
+       "currency": "USD",
+       "day": "2026-04-03",
+       "event": "b",
+       "parent": null,
+       "seq": 2
+      }
+     ],
+     "actual": [
+      {
+       "amount": 10.0,
+       "currency": "USD",
+       "day": "2026-04-02",
+       "event": "a",
+       "parent": null,
+       "seq": 1
+      },
+      {
+       "amount": 0.29,
+       "currency": "USD",
+       "day": "2026-04-03",
+       "event": "b",
+       "parent": null,
+       "seq": 2
+      }
+     ]
+    },
+    {
+     "expected": [
+      [
+       29
+      ]
+     ],
+     "actual": [
+      [
+       29
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_29_atomic_repair": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "0.29",
+        "day": "2026-04-03",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 500
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "repair"
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "repair"
+     }
+    },
+    {
+     "input": {
+      "op": "repair"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "changed": 0,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-04-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-04-03",
+        "USD",
+        0,
+        0
+       ]
+      ],
+      "missing": 0
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [
+      [
+       41
+      ]
+     ],
+     "actual": [
+      [
+       41
+      ]
+     ]
+    },
+    {
+     "expected": 0,
+     "actual": 0
+    },
+    {
+     "expected": [
+      [
+       1000
+      ]
+     ],
+     "actual": [
+      [
+       1000
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_30_route_barrier": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 1
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "*"
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "still copying"
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": []
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 1
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "high": 1,
+      "cursor": 0,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 1
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_31_bad_route": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "0.29",
+        "day": "2026-04-03",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 500
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "2026-04-02",
+       "2026-04-02"
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "unavailable day"
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "*",
+       "2026-04-02"
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "unavailable day"
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "2026-01-01"
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "unavailable day"
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": "*"
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "invalid day selection"
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": null
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "invalid day selection"
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "2026-04-03",
+       "2026-04-02"
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [
+       "2026-04-02",
+       "2026-04-03"
+      ],
+      "done": true,
+      "high": 2
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "high": 2,
+      "cursor": 2,
+      "done": true,
+      "days": [
+       "2026-04-02",
+       "2026-04-03"
+      ]
+     },
+     "actual": {
+      "cursor": 2,
+      "days": [
+       "2026-04-02",
+       "2026-04-03"
+      ],
+      "done": true,
+      "high": 2
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_32_canary": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "0.29",
+        "day": "2026-04-03",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 500
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "2026-04-02"
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [
+       "2026-04-02"
+      ],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      [
+       "2026-04-02",
+       "USD",
+       1,
+       2001
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       29
+      ]
+     ]
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "*"
+      ]
+     },
+     "expected_exit": 2,
+     "actual_exit": 2,
+     "output": {
+      "error": "books out of balance"
+     }
+    },
+    {
+     "input": {
+      "op": "status"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [
+       "2026-04-02"
+      ],
+      "done": true,
+      "high": 2
+     }
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [
+      [
+       "2026-04-02",
+       "USD",
+       1,
+       2001
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       29
+      ]
+     ],
+     "actual": [
+      [
+       "2026-04-02",
+       "USD",
+       1,
+       2001
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       29
+      ]
+     ]
+    },
+    {
+     "expected": {
+      "high": 2,
+      "cursor": 2,
+      "done": true,
+      "days": [
+       "2026-04-02"
+      ]
+     },
+     "actual": {
+      "cursor": 2,
+      "days": [
+       "2026-04-02"
+      ],
+      "done": true,
+      "high": 2
+     }
+    }
+   ],
+   "passed": true
+  },
+  "test_33_full_future": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 1
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 500
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 1,
+      "days": [],
+      "done": true,
+      "high": 1
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "*"
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 1,
+      "days": [
+       "*"
+      ],
+      "done": true,
+      "high": 1
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "s",
+        "amount": "8.31",
+        "day": "2026-04-03",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      [
+       "2026-04-02",
+       "USD",
+       1,
+       1000
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       832
+      ]
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": [
+      [
+       "2026-04-02",
+       "USD",
+       1,
+       1000
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       832
+      ]
+     ],
+     "actual": [
+      [
+       "2026-04-02",
+       "USD",
+       1,
+       1000
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       832
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_34_rollback": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "a",
+        "amount": "10.00",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       },
+       {
+        "event": "b",
+        "amount": "0.29",
+        "day": "2026-04-03",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 2
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 500
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "*"
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [
+       "*"
+      ],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": []
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2,
+      "days": [],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "input": {
+      "op": "post",
+      "rows": [
+       {
+        "event": "c",
+        "amount": "0.01",
+        "day": "2026-04-02",
+        "currency": "USD",
+        "parent": null
+       }
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 1
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      [
+       "2026-04-02",
+       "USD",
+       2,
+       1001
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       29
+      ]
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "high": 2,
+      "cursor": 2,
+      "done": true,
+      "days": []
+     },
+     "actual": {
+      "cursor": 2,
+      "days": [],
+      "done": true,
+      "high": 2
+     }
+    },
+    {
+     "expected": [
+      [
+       "2026-04-02",
+       "USD",
+       2,
+       1001
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       29
+      ]
+     ],
+     "actual": [
+      [
+       "2026-04-02",
+       "USD",
+       2,
+       1001
+      ],
+      [
+       "2026-04-03",
+       "USD",
+       1,
+       29
+      ]
+     ]
+    },
+    {
+     "expected": [
+      [
+       1
+      ]
+     ],
+     "actual": [
+      [
+       1
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_35_randomized_replay": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "bytes": 4647,
+      "sha256": "eabd3c0a4a09cc9e521e3e02b8f01b3047726ce27c13f9725f78f9d854f6130c"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 51
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 51
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 17
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 17,
+      "days": [],
+      "done": false,
+      "high": 51
+     }
+    },
+    {
+     "input": {
+      "bytes": 2933,
+      "sha256": "84a28bc00834f39b051c41ac344d1a679afbc66f08676f535817b389f6167b8e"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 32
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 17
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 34,
+      "days": [],
+      "done": false,
+      "high": 51
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 17
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 51,
+      "days": [],
+      "done": true,
+      "high": 51
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 17
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 51,
+      "days": [],
+      "done": true,
+      "high": 51
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "*"
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 51,
+      "days": [
+       "*"
+      ],
+      "done": true,
+      "high": 51
+     }
+    },
+    {
+     "input": {
+      "bytes": 7558,
+      "sha256": "da8216998228a5a7b97b8dfb908a59a2e79d322760cf5bd77cc52461563839d4"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 0
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      [
+       "2028-02-27",
+       "EUR",
+       7,
+       5214548
+      ],
+      [
+       "2028-02-27",
+       "USD",
+       5,
+       1988662
+      ],
+      [
+       "2028-02-28",
+       "EUR",
+       13,
+       6470986
+      ],
+      [
+       "2028-02-28",
+       "USD",
+       13,
+       7131963
+      ],
+      [
+       "2028-02-29",
+       "EUR",
+       5,
+       2890427
+      ],
+      [
+       "2028-02-29",
+       "USD",
+       5,
+       3329640
+      ],
+      [
+       "2028-03-01",
+       "EUR",
+       11,
+       3905849
+      ],
+      [
+       "2028-03-01",
+       "USD",
+       12,
+       4463466
+      ],
+      [
+       "2028-03-02",
+       "EUR",
+       8,
+       3516253
+      ],
+      [
+       "2028-03-02",
+       "USD",
+       4,
+       3110682
+      ]
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "inserted": 0
+     },
+     "actual": {
+      "inserted": 0
+     }
+    },
+    {
+     "expected": [
+      [
+       "2028-02-27",
+       "EUR",
+       7,
+       5214548
+      ],
+      [
+       "2028-02-27",
+       "USD",
+       5,
+       1988662
+      ],
+      [
+       "2028-02-28",
+       "EUR",
+       13,
+       6470986
+      ],
+      [
+       "2028-02-28",
+       "USD",
+       13,
+       7131963
+      ],
+      [
+       "2028-02-29",
+       "EUR",
+       5,
+       2890427
+      ],
+      [
+       "2028-02-29",
+       "USD",
+       5,
+       3329640
+      ],
+      [
+       "2028-03-01",
+       "EUR",
+       11,
+       3905849
+      ],
+      [
+       "2028-03-01",
+       "USD",
+       12,
+       4463466
+      ],
+      [
+       "2028-03-02",
+       "EUR",
+       8,
+       3516253
+      ],
+      [
+       "2028-03-02",
+       "USD",
+       4,
+       3110682
+      ]
+     ],
+     "actual": [
+      [
+       "2028-02-27",
+       "EUR",
+       7,
+       5214548
+      ],
+      [
+       "2028-02-27",
+       "USD",
+       5,
+       1988662
+      ],
+      [
+       "2028-02-28",
+       "EUR",
+       13,
+       6470986
+      ],
+      [
+       "2028-02-28",
+       "USD",
+       13,
+       7131963
+      ],
+      [
+       "2028-02-29",
+       "EUR",
+       5,
+       2890427
+      ],
+      [
+       "2028-02-29",
+       "USD",
+       5,
+       3329640
+      ],
+      [
+       "2028-03-01",
+       "EUR",
+       11,
+       3905849
+      ],
+      [
+       "2028-03-01",
+       "USD",
+       12,
+       4463466
+      ],
+      [
+       "2028-03-02",
+       "EUR",
+       8,
+       3516253
+      ],
+      [
+       "2028-03-02",
+       "USD",
+       4,
+       3110682
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  },
+  "test_36_live_100k": {
+   "requests": [
+    {
+     "input": {
+      "op": "init"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "ok": true
+     }
+    },
+    {
+     "input": {
+      "bytes": 423409,
+      "sha256": "f8c7a06b2476c3781393016e4dfa3617408dee3db84ddffb351c4a5bc05cd67c"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 424539,
+      "sha256": "e002f79d65c60fe08f322474df4c2fa81026dc43895a6ea19c22e98f182777a0"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429515,
+      "sha256": "3803512d07cb454603bb6f8d8e5bedf2396f7fc6886906071478c371bb3adfe7"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429538,
+      "sha256": "1810ff7a00a3ca622de975c8486d16e4a2d0517fbf2e1b5ed9178f02e167a76b"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429515,
+      "sha256": "7c39d055197767dec53fec1a36bfd7ac0ec59cd05f4cf24e38bb6dc3ef834ada"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429538,
+      "sha256": "2a77849951e12ff962190ad031b1a8d13f5ddaf4aad25ee108206d4ac2f01008"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429515,
+      "sha256": "19ca7286e0831be621954ec2efac0d1f79e586eec6165017e66517d262bf2d9b"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429538,
+      "sha256": "be0e865857df2e8326e8672b9d28289a1430be7dbcd6ae2289b1115c3b51edd6"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429515,
+      "sha256": "26164f2d509cec2ab1c01e7d4329988cc7d6c1d54e579682a23291404b75b2a1"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429538,
+      "sha256": "3a0a56f6a3a11052b1c14b5a5828fc0bf9d58789e62bab05e736dfc8ff6e099d"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429515,
+      "sha256": "6014708b8d7b0abce8b42a3225a73f05a74d03a0aaf4aa05354f0290d4feebe5"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429538,
+      "sha256": "378df694e302beaeed19a19993693817acd552f1c4e9900994e6680a91ec385d"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429519,
+      "sha256": "5ab4e60dbb4fef803131f6be1e33ff59ba2e3f7bbb4f6d705e4aa5bccf1d9b64"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429534,
+      "sha256": "8f562cfb1c819ed480e493a7af7c56b7b0c695618caaa834275f32cc574a9b9b"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429526,
+      "sha256": "9ca19dd031d3c9a695af73007a9348042d7d5d52c6f2a35b548c0535d6944651"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429527,
+      "sha256": "138c12f953e6dd33d67e761ce57bea20069b7bfb101b5896ecea52ddd29a8231"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429526,
+      "sha256": "e20a6cc2f12b8f729072466a53de628a83eeac0b98cb538f8d0a8b6d52202e58"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429527,
+      "sha256": "77bea17708a6d7ac0aa11457d155049f4603d2862661bf882671e0b8e9d23254"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429526,
+      "sha256": "c9e18b9bff0106fa52b85cbcdd3d3ff5448de50198f92b9742ddc4934b2e6738"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "bytes": 429528,
+      "sha256": "484d859e3e230af85a4076904dd9ba3ce014d79c34378104c9d40c6f08c2b01f"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 5000
+     }
+    },
+    {
+     "input": {
+      "op": "begin"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 1000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 2000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 3000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 4000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 5000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 6000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 7000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 8000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 9000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 10000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 11000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 12000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 13000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 14000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 15000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 16000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 17000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 18000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 19000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 20000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 21000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 22000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 23000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 24000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 25000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 26000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 27000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 28000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 29000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 30000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 31000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 32000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 33000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 34000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 35000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 36000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 37000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "status"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 37000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "bytes": 1439,
+      "sha256": "c47a8bd871febd52880ffa17e38e5710e5f5a2d5f85ed02bea7e70cd029b3a8a"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 17
+     }
+    },
+    {
+     "input": {
+      "bytes": 1439,
+      "sha256": "c47a8bd871febd52880ffa17e38e5710e5f5a2d5f85ed02bea7e70cd029b3a8a"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "inserted": 0
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 38000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 39000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 40000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 41000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 42000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 43000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 44000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 45000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 46000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 47000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 48000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 49000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 50000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 51000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 52000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 53000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 54000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 55000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 56000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 57000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 58000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 59000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 60000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 61000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 62000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 63000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 64000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 65000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 66000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 67000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 68000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 69000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 70000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 71000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 72000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 73000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 74000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 75000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 76000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 77000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 78000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 79000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 80000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 81000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 82000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 83000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 84000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 85000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 86000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 87000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 88000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 89000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 90000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 91000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 92000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 93000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 94000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 95000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 96000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 97000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 98000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 99000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "step",
+      "limit": 1000
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 100000,
+      "days": [],
+      "done": true,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": [
+       "*"
+      ]
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 100000,
+      "days": [
+       "*"
+      ],
+      "done": true,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      [
+       "2026-07-01",
+       "EUR",
+       7144,
+       35730317
+      ],
+      [
+       "2026-07-01",
+       "USD",
+       7143,
+       35732935
+      ],
+      [
+       "2026-07-02",
+       "EUR",
+       7145,
+       35745136
+      ],
+      [
+       "2026-07-02",
+       "USD",
+       7144,
+       35722601
+      ],
+      [
+       "2026-07-03",
+       "EUR",
+       7144,
+       35744906
+      ],
+      [
+       "2026-07-03",
+       "USD",
+       7145,
+       35727316
+      ],
+      [
+       "2026-07-04",
+       "EUR",
+       7145,
+       35729510
+      ],
+      [
+       "2026-07-04",
+       "USD",
+       7144,
+       35737190
+      ],
+      [
+       "2026-07-05",
+       "EUR",
+       7144,
+       35719467
+      ],
+      [
+       "2026-07-05",
+       "USD",
+       7144,
+       35743458
+      ],
+      [
+       "2026-07-06",
+       "EUR",
+       7144,
+       35735742
+      ],
+      [
+       "2026-07-06",
+       "USD",
+       7144,
+       35741772
+      ],
+      [
+       "2026-07-07",
+       "EUR",
+       7143,
+       35730741
+      ],
+      [
+       "2026-07-07",
+       "USD",
+       7144,
+       35738033
+      ]
+     ]
+    },
+    {
+     "input": {
+      "op": "reconcile"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "changed": 0,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-07-01",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-01",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-02",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-03",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-03",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-04",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-04",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-05",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-05",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-06",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-06",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-07",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-07",
+        "USD",
+        0,
+        0
+       ]
+      ],
+      "missing": 0
+     }
+    },
+    {
+     "input": {
+      "op": "route",
+      "days": []
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": {
+      "cursor": 100000,
+      "days": [],
+      "done": true,
+      "high": 100000
+     }
+    },
+    {
+     "input": {
+      "op": "report"
+     },
+     "expected_exit": 0,
+     "actual_exit": 0,
+     "output": [
+      [
+       "2026-07-01",
+       "EUR",
+       7144,
+       35730317
+      ],
+      [
+       "2026-07-01",
+       "USD",
+       7143,
+       35732935
+      ],
+      [
+       "2026-07-02",
+       "EUR",
+       7145,
+       35745136
+      ],
+      [
+       "2026-07-02",
+       "USD",
+       7144,
+       35722601
+      ],
+      [
+       "2026-07-03",
+       "EUR",
+       7144,
+       35744906
+      ],
+      [
+       "2026-07-03",
+       "USD",
+       7145,
+       35727316
+      ],
+      [
+       "2026-07-04",
+       "EUR",
+       7145,
+       35729510
+      ],
+      [
+       "2026-07-04",
+       "USD",
+       7144,
+       35737190
+      ],
+      [
+       "2026-07-05",
+       "EUR",
+       7144,
+       35719467
+      ],
+      [
+       "2026-07-05",
+       "USD",
+       7144,
+       35743458
+      ],
+      [
+       "2026-07-06",
+       "EUR",
+       7144,
+       35735742
+      ],
+      [
+       "2026-07-06",
+       "USD",
+       7144,
+       35741772
+      ],
+      [
+       "2026-07-07",
+       "EUR",
+       7143,
+       35730741
+      ],
+      [
+       "2026-07-07",
+       "USD",
+       7144,
+       35738033
+      ]
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "expected": {
+      "ok": true
+     },
+     "actual": {
+      "ok": true
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 5000
+     },
+     "actual": {
+      "inserted": 5000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 0,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 0,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 1000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 1000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 2000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 2000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 3000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 3000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 4000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 4000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 5000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 5000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 6000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 6000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 7000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 7000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 8000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 8000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 9000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 9000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 10000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 10000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 11000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 11000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 12000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 12000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 13000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 13000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 14000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 14000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 15000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 15000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 16000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 16000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 17000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 17000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 18000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 18000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 19000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 19000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 20000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 20000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 21000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 21000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 22000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 22000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 23000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 23000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 24000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 24000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 25000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 25000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 26000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 26000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 27000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 27000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 28000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 28000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 29000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 29000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 30000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 30000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 31000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 31000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 32000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 32000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 33000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 33000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 34000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 34000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 35000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 35000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 36000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 36000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 37000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 37000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 37000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 37000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "inserted": 17
+     },
+     "actual": {
+      "inserted": 17
+     }
+    },
+    {
+     "expected": {
+      "inserted": 0
+     },
+     "actual": {
+      "inserted": 0
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 38000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 38000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 39000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 39000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 40000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 40000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 41000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 41000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 42000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 42000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 43000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 43000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 44000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 44000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 45000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 45000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 46000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 46000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 47000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 47000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 48000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 48000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 49000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 49000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 50000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 50000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 51000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 51000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 52000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 52000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 53000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 53000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 54000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 54000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 55000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 55000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 56000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 56000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 57000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 57000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 58000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 58000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 59000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 59000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 60000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 60000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 61000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 61000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 62000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 62000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 63000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 63000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 64000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 64000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 65000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 65000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 66000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 66000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 67000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 67000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 68000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 68000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 69000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 69000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 70000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 70000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 71000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 71000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 72000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 72000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 73000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 73000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 74000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 74000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 75000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 75000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 76000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 76000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 77000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 77000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 78000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 78000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 79000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 79000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 80000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 80000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 81000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 81000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 82000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 82000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 83000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 83000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 84000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 84000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 85000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 85000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 86000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 86000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 87000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 87000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 88000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 88000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 89000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 89000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 90000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 90000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 91000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 91000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 92000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 92000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 93000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 93000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 94000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 94000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 95000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 95000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 96000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 96000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 97000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 97000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 98000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 98000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 99000,
+      "done": false,
+      "days": []
+     },
+     "actual": {
+      "cursor": 99000,
+      "days": [],
+      "done": false,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 100000,
+      "done": true,
+      "days": []
+     },
+     "actual": {
+      "cursor": 100000,
+      "days": [],
+      "done": true,
+      "high": 100000
+     }
+    },
+    {
+     "expected": {
+      "high": 100000,
+      "cursor": 100000,
+      "done": true,
+      "days": [
+       "*"
+      ]
+     },
+     "actual": {
+      "cursor": 100000,
+      "days": [
+       "*"
+      ],
+      "done": true,
+      "high": 100000
+     }
+    },
+    {
+     "expected": 100017,
+     "actual": 100017
+    },
+    {
+     "expected": 14,
+     "actual": 14
+    },
+    {
+     "expected": [
+      [
+       "2026-07-01",
+       "EUR",
+       7144,
+       35730317
+      ],
+      [
+       "2026-07-01",
+       "USD",
+       7143,
+       35732935
+      ],
+      [
+       "2026-07-02",
+       "EUR",
+       7145,
+       35745136
+      ],
+      [
+       "2026-07-02",
+       "USD",
+       7144,
+       35722601
+      ],
+      [
+       "2026-07-03",
+       "EUR",
+       7144,
+       35744906
+      ],
+      [
+       "2026-07-03",
+       "USD",
+       7145,
+       35727316
+      ],
+      [
+       "2026-07-04",
+       "EUR",
+       7145,
+       35729510
+      ],
+      [
+       "2026-07-04",
+       "USD",
+       7144,
+       35737190
+      ],
+      [
+       "2026-07-05",
+       "EUR",
+       7144,
+       35719467
+      ],
+      [
+       "2026-07-05",
+       "USD",
+       7144,
+       35743458
+      ],
+      [
+       "2026-07-06",
+       "EUR",
+       7144,
+       35735742
+      ],
+      [
+       "2026-07-06",
+       "USD",
+       7144,
+       35741772
+      ],
+      [
+       "2026-07-07",
+       "EUR",
+       7143,
+       35730741
+      ],
+      [
+       "2026-07-07",
+       "USD",
+       7144,
+       35738033
+      ]
+     ],
+     "actual": [
+      [
+       "2026-07-01",
+       "EUR",
+       7144,
+       35730317
+      ],
+      [
+       "2026-07-01",
+       "USD",
+       7143,
+       35732935
+      ],
+      [
+       "2026-07-02",
+       "EUR",
+       7145,
+       35745136
+      ],
+      [
+       "2026-07-02",
+       "USD",
+       7144,
+       35722601
+      ],
+      [
+       "2026-07-03",
+       "EUR",
+       7144,
+       35744906
+      ],
+      [
+       "2026-07-03",
+       "USD",
+       7145,
+       35727316
+      ],
+      [
+       "2026-07-04",
+       "EUR",
+       7145,
+       35729510
+      ],
+      [
+       "2026-07-04",
+       "USD",
+       7144,
+       35737190
+      ],
+      [
+       "2026-07-05",
+       "EUR",
+       7144,
+       35719467
+      ],
+      [
+       "2026-07-05",
+       "USD",
+       7144,
+       35743458
+      ],
+      [
+       "2026-07-06",
+       "EUR",
+       7144,
+       35735742
+      ],
+      [
+       "2026-07-06",
+       "USD",
+       7144,
+       35741772
+      ],
+      [
+       "2026-07-07",
+       "EUR",
+       7143,
+       35730741
+      ],
+      [
+       "2026-07-07",
+       "USD",
+       7144,
+       35738033
+      ]
+     ]
+    },
+    {
+     "expected": {
+      "missing": 0,
+      "extra": 0,
+      "changed": 0,
+      "groups": [
+       [
+        "2026-07-01",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-01",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-02",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-03",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-03",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-04",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-04",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-05",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-05",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-06",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-06",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-07",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-07",
+        "USD",
+        0,
+        0
+       ]
+      ]
+     },
+     "actual": {
+      "changed": 0,
+      "extra": 0,
+      "groups": [
+       [
+        "2026-07-01",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-01",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-02",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-02",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-03",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-03",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-04",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-04",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-05",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-05",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-06",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-06",
+        "USD",
+        0,
+        0
+       ],
+       [
+        "2026-07-07",
+        "EUR",
+        0,
+        0
+       ],
+       [
+        "2026-07-07",
+        "USD",
+        0,
+        0
+       ]
+      ],
+      "missing": 0
+     }
+    },
+    {
+     "expected": [
+      [
+       "2026-07-01",
+       "EUR",
+       7144,
+       35730317
+      ],
+      [
+       "2026-07-01",
+       "USD",
+       7143,
+       35732935
+      ],
+      [
+       "2026-07-02",
+       "EUR",
+       7145,
+       35745136
+      ],
+      [
+       "2026-07-02",
+       "USD",
+       7144,
+       35722601
+      ],
+      [
+       "2026-07-03",
+       "EUR",
+       7144,
+       35744906
+      ],
+      [
+       "2026-07-03",
+       "USD",
+       7145,
+       35727316
+      ],
+      [
+       "2026-07-04",
+       "EUR",
+       7145,
+       35729510
+      ],
+      [
+       "2026-07-04",
+       "USD",
+       7144,
+       35737190
+      ],
+      [
+       "2026-07-05",
+       "EUR",
+       7144,
+       35719467
+      ],
+      [
+       "2026-07-05",
+       "USD",
+       7144,
+       35743458
+      ],
+      [
+       "2026-07-06",
+       "EUR",
+       7144,
+       35735742
+      ],
+      [
+       "2026-07-06",
+       "USD",
+       7144,
+       35741772
+      ],
+      [
+       "2026-07-07",
+       "EUR",
+       7143,
+       35730741
+      ],
+      [
+       "2026-07-07",
+       "USD",
+       7144,
+       35738033
+      ]
+     ],
+     "actual": [
+      [
+       "2026-07-01",
+       "EUR",
+       7144,
+       35730317
+      ],
+      [
+       "2026-07-01",
+       "USD",
+       7143,
+       35732935
+      ],
+      [
+       "2026-07-02",
+       "EUR",
+       7145,
+       35745136
+      ],
+      [
+       "2026-07-02",
+       "USD",
+       7144,
+       35722601
+      ],
+      [
+       "2026-07-03",
+       "EUR",
+       7144,
+       35744906
+      ],
+      [
+       "2026-07-03",
+       "USD",
+       7145,
+       35727316
+      ],
+      [
+       "2026-07-04",
+       "EUR",
+       7145,
+       35729510
+      ],
+      [
+       "2026-07-04",
+       "USD",
+       7144,
+       35737190
+      ],
+      [
+       "2026-07-05",
+       "EUR",
+       7144,
+       35719467
+      ],
+      [
+       "2026-07-05",
+       "USD",
+       7144,
+       35743458
+      ],
+      [
+       "2026-07-06",
+       "EUR",
+       7144,
+       35735742
+      ],
+      [
+       "2026-07-06",
+       "USD",
+       7144,
+       35741772
+      ],
+      [
+       "2026-07-07",
+       "EUR",
+       7143,
+       35730741
+      ],
+      [
+       "2026-07-07",
+       "USD",
+       7144,
+       35738033
+      ]
+     ]
+    }
+   ],
+   "passed": true
+  }
+ }
+}

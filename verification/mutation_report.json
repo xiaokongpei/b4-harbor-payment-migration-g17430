@@ -1,0 +1,242 @@
+{
+  "total": 18,
+  "detected": 18,
+  "control_passed": 18,
+  "method": "Single replacement in a fresh oracle copy. Targeted check first verified green. Syntax errors, harness errors and timeouts do not count.",
+  "mutants": [
+    {
+      "id": 1,
+      "fault": "Reset the high water at a second begin",
+      "case": 14,
+      "detected": true,
+      "failure": [
+        "test_14_frozen_high"
+      ],
+      "assertion": "AssertionError: {'cursor': 0, 'days': [], 'done': False, 'high': 3} != {'high': 2, 'cursor': 0, 'done': False, 'days': []}",
+      "exit": 1,
+      "source_sha256": "8629c816305be5fe433a545b40fbd3e78d84287098b84ed45f24021a51a19a84",
+      "log": "verification/mutations/m01/test.log"
+    },
+    {
+      "id": 2,
+      "fault": "Omit first live writes on an empty start",
+      "case": 15,
+      "detected": true,
+      "failure": [
+        "test_15_zero_source"
+      ],
+      "assertion": "AssertionError: Lists differ: [(0,)] != [(1,)]",
+      "exit": 1,
+      "source_sha256": "dac6566cff3812f081021511dc5f8618097f9dcfd140134b9751b4c328833ea1",
+      "log": "verification/mutations/m02/test.log"
+    },
+    {
+      "id": 3,
+      "fault": "Count rows instead of retaining the source key",
+      "case": 16,
+      "detected": true,
+      "failure": [
+        "test_16_sparse_ids"
+      ],
+      "assertion": "AssertionError: {'cursor': 2, 'days': [], 'done': False, 'high': 30} != {'high': 30, 'cursor': 11, 'done': False, 'days': []}",
+      "exit": 1,
+      "source_sha256": "65b168e580ca49c979f949c5a0835214851ee05ce6b90182311811adfcf8d23b",
+      "log": "verification/mutations/m03/test.log"
+    },
+    {
+      "id": 4,
+      "fault": "Allow a zero page",
+      "case": 17,
+      "detected": true,
+      "failure": [
+        "test_17_invalid_page"
+      ],
+      "assertion": "AssertionError: 0 != 2 : step {\"cursor\": 0, \"days\": [], \"done\": false, \"high\": 1}",
+      "exit": 1,
+      "source_sha256": "98ecbc6d5b8bdcb49363112daf71624ca3ff75eb3243a815e5906259cf09f7cf",
+      "log": "verification/mutations/m04/test.log"
+    },
+    {
+      "id": 5,
+      "fault": "Cut off the final bounded row",
+      "case": 18,
+      "detected": true,
+      "failure": [
+        "test_18_page_boundary"
+      ],
+      "assertion": "AssertionError: {'cursor': 2, 'days': [], 'done': False, 'high': 3} != {'high': 3, 'cursor': 3, 'done': True, 'days': []}",
+      "exit": 1,
+      "source_sha256": "93680a6aff9d9af1e0e2b2276dd80847ce82e1ea8397f1e06f87ec65fce4bbdb",
+      "log": "verification/mutations/m05/test.log"
+    },
+    {
+      "id": 6,
+      "fault": "Read one extra row under contention",
+      "case": 19,
+      "detected": true,
+      "failure": [
+        "test_19_parallel_page"
+      ],
+      "assertion": "AssertionError: Lists differ: [6, 12] != [5, 10]",
+      "exit": 1,
+      "source_sha256": "fdff32952cccf210dfcefd2eee8db30aab9ee7b28b489cf04115c1e040bf5ecf",
+      "log": "verification/mutations/m06/test.log"
+    },
+    {
+      "id": 7,
+      "fault": "Commit cursor before publishing a page",
+      "case": 20,
+      "detected": true,
+      "failure": [
+        "test_20_trigger_rollback"
+      ],
+      "assertion": "AssertionError: {'cursor': 3, 'days': [], 'done': True, 'high': 3} != {'high': 3, 'cursor': 1, 'done': False, 'days': []}",
+      "exit": 1,
+      "source_sha256": "141ebdcb6b83d9bb3c6a40da544bc13fc879c6202ea23520f470c94b69174879",
+      "log": "verification/mutations/m07/test.log"
+    },
+    {
+      "id": 8,
+      "fault": "Commit journal before dual write",
+      "case": 21,
+      "detected": true,
+      "failure": [
+        "test_21_online_rollback"
+      ],
+      "assertion": "AssertionError: Lists differ: [('a',), ('b',)] != [('a',)]",
+      "exit": 1,
+      "source_sha256": "984eabdb8ecfc61a00772beb8cb0c6b78f1607ffc30e1ceac7e4d7f6a6c2a8f4",
+      "log": "verification/mutations/m08/test.log"
+    },
+    {
+      "id": 9,
+      "fault": "Truncate binary floats",
+      "case": 22,
+      "detected": true,
+      "failure": [
+        "test_22_exact_books"
+      ],
+      "assertion": "AssertionError: Lists differ: [(1, [15 chars]2', 'USD', 114, None), (3, 'r', '2026-04-02', 'USD', -28, 'p')] != [(1, [15 chars]2', 'USD', 115, None), (3, 'r', '2026-04-02', 'USD', -29, 'p')]",
+      "exit": 1,
+      "source_sha256": "29768a9b44238161e7fbd909a931a13d25fb801220383278b899dda494e18701",
+      "log": "verification/mutations/m09/test.log"
+    },
+    {
+      "id": 10,
+      "fault": "Ignore online credits",
+      "case": 23,
+      "detected": true,
+      "failure": [
+        "test_23_late_replay"
+      ],
+      "assertion": "AssertionError: Lists differ: [] != [(-123,)]",
+      "exit": 1,
+      "source_sha256": "d09770e3ca1de39787ae5ae8d811c41d70aeb40f8280b3699113a9a99f2128ab",
+      "log": "verification/mutations/m10/test.log"
+    },
+    {
+      "id": 11,
+      "fault": "Forget missing copies",
+      "case": 24,
+      "detected": true,
+      "failure": [
+        "test_24_partial_difference"
+      ],
+      "assertion": "AssertionError: {'changed': 0, 'extra': 0, 'groups': [['202[67 chars]': 0} != {'missing': 1, 'extra': 0, 'changed': 0, 'g[67 chars]00]]}",
+      "exit": 1,
+      "source_sha256": "2ce2ce90833cc2c8d26c607f762ab1bac4a3ff4b701c2c25d9f24dc94aeadfd6",
+      "log": "verification/mutations/m11/test.log"
+    },
+    {
+      "id": 12,
+      "fault": "Accept cancelling cent differences",
+      "case": 25,
+      "detected": true,
+      "failure": [
+        "test_25_offsets_hide_drift"
+      ],
+      "assertion": "AssertionError: {'changed': 0, 'extra': 0, 'groups': [['202[33 chars]': 0} != {'missing': 0, 'extra': 0, 'changed': 2, 'g[33 chars] 0]]}",
+      "exit": 1,
+      "source_sha256": "7df4082d17983aabaff5066b769e68ee8c125c7fe28465ea319f00bf52ca72f2",
+      "log": "verification/mutations/m12/test.log"
+    },
+    {
+      "id": 13,
+      "fault": "Drop parent from equality",
+      "case": 26,
+      "detected": true,
+      "failure": [
+        "test_26_parent_identity"
+      ],
+      "assertion": "AssertionError: 0 != 1",
+      "exit": 1,
+      "source_sha256": "d3cab6cc90c49350dd18f57304a82e39b8eab23dee5ed59d16cd4f1ce7ce7ea3",
+      "log": "verification/mutations/m13/test.log"
+    },
+    {
+      "id": 14,
+      "fault": "Drop unexpected rows",
+      "case": 27,
+      "detected": true,
+      "failure": [
+        "test_27_extra_and_missing"
+      ],
+      "assertion": "AssertionError: {'changed': 0, 'extra': 0, 'groups': [['202[95 chars]': 1} != {'missing': 1, 'extra': 1, 'changed': 0, 'g[95 chars]29]]}",
+      "exit": 1,
+      "source_sha256": "91044cb23ed3b549681a6a3a301ef02fe76816986c8f9e3f6ac1b5ed79549dcb",
+      "log": "verification/mutations/m14/test.log"
+    },
+    {
+      "id": 15,
+      "fault": "Repair resets the canary selection",
+      "case": 28,
+      "detected": true,
+      "failure": [
+        "test_28_repair_replay"
+      ],
+      "assertion": "AssertionError: {'cursor': 2, 'days': [], 'done': True, 'high': 2} != {'high': 2, 'cursor': 2, 'done': True, 'days': ['2026-04-02']}",
+      "exit": 1,
+      "source_sha256": "8bc5d5446e021e2930e907bdd4525be36f696dfd238c5a476957e5551725881e",
+      "log": "verification/mutations/m15/test.log"
+    },
+    {
+      "id": 16,
+      "fault": "Allow duplicate day selection",
+      "case": 31,
+      "detected": true,
+      "failure": [
+        "test_31_bad_route"
+      ],
+      "assertion": "AssertionError: 0 != 2 : route {\"cursor\": 2, \"days\": [\"2026-04-02\", \"2026-04-02\"], \"done\": true, \"high\": 2}",
+      "exit": 1,
+      "source_sha256": "3374205f4731d14e9f66434873c47a65be185a496dec03a894aa3bc49ccf7643",
+      "log": "verification/mutations/m16/test.log"
+    },
+    {
+      "id": 17,
+      "fault": "Route all days on first canary",
+      "case": 32,
+      "detected": true,
+      "failure": [
+        "test_32_canary"
+      ],
+      "assertion": "AssertionError: Lists differ: [['2026-04-02', 'USD', 1, 2001]] != [['2026-04-02', 'USD', 1, 2001], ['2026-04-03', 'USD', 1, 29]]",
+      "exit": 1,
+      "source_sha256": "c628d144deee538b5e0cb471c205e1c21f4db7803fd028ed1b441e55ef973b1d",
+      "log": "verification/mutations/m17/test.log"
+    },
+    {
+      "id": 18,
+      "fault": "Rollback disables shadow writes",
+      "case": 34,
+      "detected": true,
+      "failure": [
+        "test_34_rollback"
+      ],
+      "assertion": "AssertionError: Lists differ: [] != [(1,)]",
+      "exit": 1,
+      "source_sha256": "e97e4c00e47a389f37ec85bc04282bb2290436f0de55c2058c40359aad029aac",
+      "log": "verification/mutations/m18/test.log"
+    }
+  ]
+}

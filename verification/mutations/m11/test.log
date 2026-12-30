@@ -1,0 +1,26 @@
+passed=0/1 seed=382013
+test_24_partial_difference (__main__.Contract.test_24_partial_difference) ... FAIL
+
+======================================================================
+FAIL: test_24_partial_difference (__main__.Contract.test_24_partial_difference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 230, in test_24_partial_difference
+    self.verify(self.ask('reconcile'),dict(missing=1,extra=0,changed=0,
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: {'changed': 0, 'extra': 0, 'groups': [['202[67 chars]': 0} != {'missing': 1, 'extra': 0, 'changed': 0, 'g[67 chars]00]]}
+  {'changed': 0,
+   'extra': 0,
+   'groups': [['2026-04-02', 'USD', 0, 0], ['2026-04-03', 'USD', -1, -1000]],
+-  'missing': 0}
+?             ^
+
++  'missing': 1}
+?             ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.439s
+
+FAILED (failures=1)

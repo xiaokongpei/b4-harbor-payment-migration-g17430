@@ -1,0 +1,51 @@
+#0 building with "colima-clawhunt" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 468B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#4 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#4 CACHED
+
+#5 [2/6] WORKDIR /workspace
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 8.21kB done
+#6 DONE 0.0s
+
+#7 [3/6] COPY requirements.txt ./
+#7 DONE 0.0s
+
+#8 [4/6] COPY app/ ./app/
+#8 DONE 0.0s
+
+#9 [5/6] COPY tests_baseline/ ./tests_baseline/
+#9 DONE 0.0s
+
+#10 [6/6] RUN python -c "import sys,sqlite3; assert sys.version_info[:2]==(3,12); print(sys.version,sqlite3.sqlite_version)" && python -m unittest discover -s tests_baseline
+#10 0.350 3.12.16 (main, Dec 19 2026, 03:10:33) [GCC 14.2.0] 3.46.1
+#10 0.740 ............
+#10 3.052 ----------------------------------------------------------------------
+#10 3.052 Ran 12 tests in 2.463s
+#10 3.052 
+#10 3.052 OK
+#10 DONE 3.1s
+
+#11 exporting to image
+#11 exporting layers 0.1s done
+#11 exporting manifest sha256:96fe30a4f4571d71c9f453447362275527429ef80573773f55ff8d58d50a2a14 done
+#11 exporting config sha256:66c158c848b769b9a25a220bd785f06168c11bc27c3f4f3d6faa7bdbb38ede94 done
+#11 exporting attestation manifest sha256:fc716c0b8ab07d00236538e60fa611bf8b4bd6dc3ace32831977c5063310ab86 done
+#11 exporting manifest list sha256:6086370ed9bcd21b73ba58a9c09616de37ebacaa6150d3f6203e1d30ba55cdc7 done
+#11 naming to docker.io/library/harbor-17430:latest done
+#11 unpacking to docker.io/library/harbor-17430:latest 0.0s done
+#11 DONE 0.1s

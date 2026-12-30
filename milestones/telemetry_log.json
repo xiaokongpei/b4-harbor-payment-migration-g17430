@@ -1,0 +1,57 @@
+{
+  "scope": "Sequential automated checkpoint runs. Wait is the measured blocking interval until child exit, included in elapsed time. No model tokens in test processes. Separate timed model trace in audit/model_trial_trace.json.",
+  "checkpoints": [
+    {
+      "stage": "M1",
+      "command": "milestones/check_m1.py",
+      "start_utc": "2026-12-30T13:41:15.159+00:00",
+      "end_utc": "2026-12-30T13:41:22.479+00:00",
+      "elapsed_seconds": 7.319,
+      "subprocess_wait_seconds": 7.319,
+      "intentional_wait_seconds": 0,
+      "tokens": 0,
+      "exit": 0,
+      "passed": 15,
+      "total": 15
+    },
+    {
+      "stage": "M2",
+      "command": "milestones/check_m2.py",
+      "start_utc": "2026-12-30T13:41:22.480+00:00",
+      "end_utc": "2026-12-30T13:41:27.258+00:00",
+      "elapsed_seconds": 4.778,
+      "subprocess_wait_seconds": 4.778,
+      "intentional_wait_seconds": 0,
+      "tokens": 0,
+      "exit": 0,
+      "passed": 8,
+      "total": 8
+    },
+    {
+      "stage": "M3",
+      "command": "milestones/check_m3.py",
+      "start_utc": "2026-12-30T13:41:27.258+00:00",
+      "end_utc": "2026-12-30T13:41:31.182+00:00",
+      "elapsed_seconds": 3.924,
+      "subprocess_wait_seconds": 3.924,
+      "intentional_wait_seconds": 0,
+      "tokens": 0,
+      "exit": 0,
+      "passed": 6,
+      "total": 6
+    },
+    {
+      "stage": "M4",
+      "command": "milestones/check_m4.py",
+      "start_utc": "2026-12-30T13:41:31.183+00:00",
+      "end_utc": "2026-12-30T13:41:49.734+00:00",
+      "elapsed_seconds": 18.551,
+      "subprocess_wait_seconds": 18.551,
+      "intentional_wait_seconds": 0,
+      "tokens": 0,
+      "exit": 0,
+      "passed": 7,
+      "total": 7
+    }
+  ]
+}

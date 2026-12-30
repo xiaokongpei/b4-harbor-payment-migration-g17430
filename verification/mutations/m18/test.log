@@ -1,0 +1,24 @@
+passed=0/1 seed=382013
+test_34_rollback (__main__.Contract.test_34_rollback) ... FAIL
+
+======================================================================
+FAIL: test_34_rollback (__main__.Contract.test_34_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 315, in test_34_rollback
+    self.verify(self.sql('SELECT cents FROM book_20260402 WHERE seq=3'),[(1,)])
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: Lists differ: [] != [(1,)]
+
+Second list contains 1 additional elements.
+First extra element 0:
+(1,)
+
+- []
++ [(1,)]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.683s
+
+FAILED (failures=1)

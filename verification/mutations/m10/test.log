@@ -1,0 +1,24 @@
+passed=0/1 seed=382013
+test_23_late_replay (__main__.Contract.test_23_late_replay) ... FAIL
+
+======================================================================
+FAIL: test_23_late_replay (__main__.Contract.test_23_late_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 222, in test_23_late_replay
+    self.verify(self.sql("SELECT cents FROM book_20260402 WHERE event='credit'"),[(-123,)])
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: Lists differ: [] != [(-123,)]
+
+Second list contains 1 additional elements.
+First extra element 0:
+(-123,)
+
+- []
++ [(-123,)]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.525s
+
+FAILED (failures=1)

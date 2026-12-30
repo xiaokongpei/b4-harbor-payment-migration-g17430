@@ -1,0 +1,577 @@
+passed=0/36 seed=382013
+test_01_empty (__main__.Contract.test_01_empty) ... FAIL
+test_02_preserve_init (__main__.Contract.test_02_preserve_init) ... FAIL
+test_03_minor_rounding (__main__.Contract.test_03_minor_rounding) ... FAIL
+test_04_idempotency (__main__.Contract.test_04_idempotency) ... FAIL
+test_05_reuse_conflict (__main__.Contract.test_05_reuse_conflict) ... FAIL
+test_06_partial_refund (__main__.Contract.test_06_partial_refund) ... FAIL
+test_07_over_refund (__main__.Contract.test_07_over_refund) ... FAIL
+test_08_unknown_parent (__main__.Contract.test_08_unknown_parent) ... FAIL
+test_09_fx_rejected (__main__.Contract.test_09_fx_rejected) ... FAIL
+test_10_atomic_batch (__main__.Contract.test_10_atomic_batch) ... FAIL
+test_11_date (__main__.Contract.test_11_date) ... FAIL
+test_12_group_order (__main__.Contract.test_12_group_order) ... FAIL
+test_13_before_begin (__main__.Contract.test_13_before_begin) ... FAIL
+test_14_frozen_high (__main__.Contract.test_14_frozen_high) ... FAIL
+test_15_zero_source (__main__.Contract.test_15_zero_source) ... FAIL
+test_16_sparse_ids (__main__.Contract.test_16_sparse_ids) ... FAIL
+test_17_invalid_page (__main__.Contract.test_17_invalid_page) ... FAIL
+test_18_page_boundary (__main__.Contract.test_18_page_boundary) ... FAIL
+test_19_parallel_page (__main__.Contract.test_19_parallel_page) ... FAIL
+test_20_trigger_rollback (__main__.Contract.test_20_trigger_rollback) ... FAIL
+test_21_online_rollback (__main__.Contract.test_21_online_rollback) ... FAIL
+test_22_exact_books (__main__.Contract.test_22_exact_books) ... FAIL
+test_23_late_replay (__main__.Contract.test_23_late_replay) ... FAIL
+test_24_partial_difference (__main__.Contract.test_24_partial_difference) ... FAIL
+test_25_offsets_hide_drift (__main__.Contract.test_25_offsets_hide_drift) ... FAIL
+test_26_parent_identity (__main__.Contract.test_26_parent_identity) ... FAIL
+test_27_extra_and_missing (__main__.Contract.test_27_extra_and_missing) ... FAIL
+test_28_repair_replay (__main__.Contract.test_28_repair_replay) ... FAIL
+test_29_atomic_repair (__main__.Contract.test_29_atomic_repair) ... FAIL
+test_30_route_barrier (__main__.Contract.test_30_route_barrier) ... FAIL
+test_31_bad_route (__main__.Contract.test_31_bad_route) ... FAIL
+test_32_canary (__main__.Contract.test_32_canary) ... FAIL
+test_33_full_future (__main__.Contract.test_33_full_future) ... FAIL
+test_34_rollback (__main__.Contract.test_34_rollback) ... FAIL
+test_35_randomized_replay (__main__.Contract.test_35_randomized_replay) ... FAIL
+test_36_live_100k (__main__.Contract.test_36_live_100k) ... FAIL
+
+======================================================================
+FAIL: test_01_empty (__main__.Contract.test_01_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 91, in test_01_empty
+    self.verify(self.ask('report'),[])
+                ^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 1 != 0 : report          ^^^^^^^^^^^^^^^
+  File "/workspace/app/migration/backfill.py", line 30, in handle
+    return journal.report(db)
+           ^^^^^^^
+NameError: name 'journal' is not defined
+
+
+======================================================================
+FAIL: test_02_preserve_init (__main__.Contract.test_02_preserve_init)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 94, in test_02_preserve_init
+    self.post(row())
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_03_minor_rounding (__main__.Contract.test_03_minor_rounding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 99, in test_03_minor_rounding
+    self.post(row('x','0.29'),row('y','1.15'))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_04_idempotency (__main__.Contract.test_04_idempotency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 103, in test_04_idempotency
+    self.verify(self.post(row(),row()),{'inserted':1})
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_05_reuse_conflict (__main__.Contract.test_05_reuse_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 107, in test_05_reuse_conflict
+    self.post(row())
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_06_partial_refund (__main__.Contract.test_06_partial_refund)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 112, in test_06_partial_refund
+    self.post(row(),row('r','-2.11',parent='a'))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_07_over_refund (__main__.Contract.test_07_over_refund)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 116, in test_07_over_refund
+    self.post(row(),row('r','-9.00',parent='a'))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_08_unknown_parent (__main__.Contract.test_08_unknown_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 122, in test_08_unknown_parent
+    self.verify(self.ask('report'),[])
+                ^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 1 != 0 : report          ^^^^^^^^^^^^^^^
+  File "/workspace/app/migration/backfill.py", line 30, in handle
+    return journal.report(db)
+           ^^^^^^^
+NameError: name 'journal' is not defined
+
+
+======================================================================
+FAIL: test_09_fx_rejected (__main__.Contract.test_09_fx_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 125, in test_09_fx_rejected
+    self.post(row())
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_10_atomic_batch (__main__.Contract.test_10_atomic_batch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 130, in test_10_atomic_batch
+    self.verify(self.ask('detail'),[])
+                ^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : detail {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_11_date (__main__.Contract.test_11_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 134, in test_11_date
+    self.verify(self.ask('report'),[])
+                ^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 1 != 0 : report          ^^^^^^^^^^^^^^^
+  File "/workspace/app/migration/backfill.py", line 30, in handle
+    return journal.report(db)
+           ^^^^^^^
+NameError: name 'journal' is not defined
+
+
+======================================================================
+FAIL: test_12_group_order (__main__.Contract.test_12_group_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 137, in test_12_group_order
+    self.post(row('b','2.30',NEXT),row(),row('c','2.40',cur='EUR'))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_13_before_begin (__main__.Contract.test_13_before_begin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 142, in test_13_before_begin
+    self.ask(op,2,limit=1,days=[])
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 1 != 2 : step     ^^^^^^^^^^^^^^^
+  File "/workspace/app/migration/backfill.py", line 21, in handle
+    return journal.step(db, limit)
+           ^^^^^^^
+NameError: name 'journal' is not defined
+
+
+======================================================================
+FAIL: test_14_frozen_high (__main__.Contract.test_14_frozen_high)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 145, in test_14_frozen_high
+    self.post(row(),row('b','0.04'))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_15_zero_source (__main__.Contract.test_15_zero_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 153, in test_15_zero_source
+    self.verify(self.ask('begin'),state(0))
+                ^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 1 != 0 : begin  /backfill.py", line 16, in handle
+    return {'high':journal.get_high(db), 'cursor':0, 'done':False, 'days':[]}
+                   ^^^^^^^
+NameError: name 'journal' is not defined
+
+
+======================================================================
+FAIL: test_16_sparse_ids (__main__.Contract.test_16_sparse_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 160, in test_16_sparse_ids
+    self.post(row(),row('b'),row('c'))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_17_invalid_page (__main__.Contract.test_17_invalid_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 169, in test_17_invalid_page
+    self.post(row())
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_18_page_boundary (__main__.Contract.test_18_page_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 176, in test_18_page_boundary
+    self.post(row(),row('b'),row('c'))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_19_parallel_page (__main__.Contract.test_19_parallel_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 183, in test_19_parallel_page
+    self.post(*(row(str(i)) for i in range(20)))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_20_trigger_rollback (__main__.Contract.test_20_trigger_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 191, in test_20_trigger_rollback
+    self.post(row(),row('b'),row('c'))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_21_online_rollback (__main__.Contract.test_21_online_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 202, in test_21_online_rollback
+    self.load(row())
+  File "/judge/tests/test_outputs.py", line 86, in load
+    self.post(*(rows or [row(),row('b','0.29',NEXT)]))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_22_exact_books (__main__.Contract.test_22_exact_books)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 210, in test_22_exact_books
+    self.load(row('p','1.15'),row('x','0.29',NEXT,'EUR'),row('r','-0.29',parent='p'))
+  File "/judge/tests/test_outputs.py", line 86, in load
+    self.post(*(rows or [row(),row('b','0.29',NEXT)]))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_23_late_replay (__main__.Contract.test_23_late_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 216, in test_23_late_replay
+    self.post(row(),row('b',day=NEXT))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_24_partial_difference (__main__.Contract.test_24_partial_difference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 227, in test_24_partial_difference
+    self.post(row(),row('b',day=NEXT))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_25_offsets_hide_drift (__main__.Contract.test_25_offsets_hide_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 235, in test_25_offsets_hide_drift
+    self.load(row(),row('b'))
+  File "/judge/tests/test_outputs.py", line 86, in load
+    self.post(*(rows or [row(),row('b','0.29',NEXT)]))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_26_parent_identity (__main__.Contract.test_26_parent_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 241, in test_26_parent_identity
+    self.load(row(),row('b'),row('r','-1.00',parent='a'))
+  File "/judge/tests/test_outputs.py", line 86, in load
+    self.post(*(rows or [row(),row('b','0.29',NEXT)]))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_27_extra_and_missing (__main__.Contract.test_27_extra_and_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 248, in test_27_extra_and_missing
+    self.load()
+  File "/judge/tests/test_outputs.py", line 86, in load
+    self.post(*(rows or [row(),row('b','0.29',NEXT)]))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_28_repair_replay (__main__.Contract.test_28_repair_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 256, in test_28_repair_replay
+    self.load()
+  File "/judge/tests/test_outputs.py", line 86, in load
+    self.post(*(rows or [row(),row('b','0.29',NEXT)]))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_29_atomic_repair (__main__.Contract.test_29_atomic_repair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 269, in test_29_atomic_repair
+    self.load()
+  File "/judge/tests/test_outputs.py", line 86, in load
+    self.post(*(rows or [row(),row('b','0.29',NEXT)]))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_30_route_barrier (__main__.Contract.test_30_route_barrier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 281, in test_30_route_barrier
+    self.post(row())
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_31_bad_route (__main__.Contract.test_31_bad_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 287, in test_31_bad_route
+    self.load()
+  File "/judge/tests/test_outputs.py", line 86, in load
+    self.post(*(rows or [row(),row('b','0.29',NEXT)]))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_32_canary (__main__.Contract.test_32_canary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 293, in test_32_canary
+    self.load()
+  File "/judge/tests/test_outputs.py", line 86, in load
+    self.post(*(rows or [row(),row('b','0.29',NEXT)]))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_33_full_future (__main__.Contract.test_33_full_future)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 302, in test_33_full_future
+    self.load(row())
+  File "/judge/tests/test_outputs.py", line 86, in load
+    self.post(*(rows or [row(),row('b','0.29',NEXT)]))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_34_rollback (__main__.Contract.test_34_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 309, in test_34_rollback
+    self.load()
+  File "/judge/tests/test_outputs.py", line 86, in load
+    self.post(*(rows or [row(),row('b','0.29',NEXT)]))
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_35_randomized_replay (__main__.Contract.test_35_randomized_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 328, in test_35_randomized_replay
+    self.post(*records[:51])
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+======================================================================
+FAIL: test_36_live_100k (__main__.Contract.test_36_live_100k)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 343, in test_36_live_100k
+    self.verify(self.post(*(sale(i) for i in range(start,start+5000))),{'inserted':5000})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 74, in post
+    return self.ask('post',rc,rows=rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 2 != 0 : post {"error": "unknown operation"}
+ 
+
+----------------------------------------------------------------------
+Ran 36 tests in 5.643s
+
+FAILED (failures=36)
+inner_exit=1 reward=0

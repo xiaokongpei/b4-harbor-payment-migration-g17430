@@ -1,0 +1,84 @@
+{
+  "empty": {
+    "mode": "empty",
+    "started": "2026-12-30T13:39:35.656+00:00",
+    "python": "3.12.16",
+    "sqlite": "3.46.1",
+    "platform": "Linux",
+    "architecture": "aarch64",
+    "exit": 1,
+    "reward": "0",
+    "passed": 13,
+    "total": 36,
+    "ended": "2026-12-30T13:39:46.589+00:00"
+  },
+  "oracle": {
+    "mode": "oracle",
+    "started": "2026-12-30T13:40:13.657+00:00",
+    "python": "3.12.16",
+    "sqlite": "3.46.1",
+    "platform": "Linux",
+    "architecture": "aarch64",
+    "exit": 0,
+    "reward": "1",
+    "passed": 36,
+    "total": 36,
+    "ended": "2026-12-30T13:40:49.177+00:00"
+  },
+  "partial": {
+    "mode": "partial",
+    "started": "2026-12-30T13:39:46.935+00:00",
+    "python": "3.12.16",
+    "sqlite": "3.46.1",
+    "platform": "Linux",
+    "architecture": "aarch64",
+    "exit": 1,
+    "reward": "0",
+    "passed": 23,
+    "total": 36,
+    "ended": "2026-12-30T13:40:13.119+00:00"
+  },
+  "mutants": {
+    "mode": "mutants",
+    "started": "2026-12-30T13:40:49.592+00:00",
+    "python": "3.12.16",
+    "sqlite": "3.46.1",
+    "platform": "Linux",
+    "architecture": "aarch64",
+    "exit": 0,
+    "ended": "2026-12-30T13:41:14.595+00:00"
+  },
+  "checkpoints": {
+    "mode": "checkpoints",
+    "started": "2026-12-30T13:41:15.032+00:00",
+    "python": "3.12.16",
+    "sqlite": "3.46.1",
+    "platform": "Linux",
+    "architecture": "aarch64",
+    "exit": 0,
+    "ended": "2026-12-30T13:41:49.788+00:00"
+  },
+  "audit": {
+    "mode": "audit",
+    "started": "2026-12-30T13:41:50.213+00:00",
+    "python": "3.12.16",
+    "sqlite": "3.46.1",
+    "platform": "Linux",
+    "architecture": "aarch64",
+    "exit": 0,
+    "ended": "2026-12-30T13:42:25.505+00:00"
+  },
+  "trial": {
+    "mode": "trial",
+    "started": "2026-12-30T13:39:29.376+00:00",
+    "python": "3.12.16",
+    "sqlite": "3.46.1",
+    "platform": "Linux",
+    "architecture": "aarch64",
+    "exit": 1,
+    "reward": "0",
+    "passed": 0,
+    "total": 36,
+    "ended": "2026-12-30T13:39:35.301+00:00"
+  }
+}

@@ -1,0 +1,19 @@
+def handle(db, req):
+    op = req['op']
+    if op == 'begin':
+        return {'high':journal.get_high(db), 'cursor':0, 'done':False, 'days':[]}
+    if op == 'step':
+        limit = req['limit']
+        if not 1 <= limit <= 5000:
+            raise ValueError('limit')
+        return journal.step(db, limit)
+    if op == 'reconcile':
+        return journal.reconcile(db)
+    if op == 'route':
+        days = req['days']
+        if not days or days == ['*'] or not all(isinstance(d, str) for d in days):
+            raise ValueError('days')
+        return journal.route(db, days)
+    if op == 'report':
+        return journal.report(db)
+    raise ValueError('unknown operation')

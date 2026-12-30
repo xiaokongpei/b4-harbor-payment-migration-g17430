@@ -1,0 +1,14 @@
+passed=8/8 seed=382013
+test_16_sparse_ids (__main__.Contract.test_16_sparse_ids) ... ok
+test_17_invalid_page (__main__.Contract.test_17_invalid_page) ... ok
+test_18_page_boundary (__main__.Contract.test_18_page_boundary) ... ok
+test_19_parallel_page (__main__.Contract.test_19_parallel_page) ... ok
+test_20_trigger_rollback (__main__.Contract.test_20_trigger_rollback) ... ok
+test_21_online_rollback (__main__.Contract.test_21_online_rollback) ... ok
+test_22_exact_books (__main__.Contract.test_22_exact_books) ... ok
+test_23_late_replay (__main__.Contract.test_23_late_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.300s
+
+OK

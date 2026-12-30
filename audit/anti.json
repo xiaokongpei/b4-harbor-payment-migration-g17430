@@ -1,0 +1,41 @@
+{
+  "verifier_ast": {
+    "files": [
+      "test_outputs.py"
+    ],
+    "hits": []
+  },
+  "renamed": {
+    "function": 23,
+    "parameter": 10,
+    "module_alias": 12,
+    "local": 46
+  },
+  "alternative": {
+    "seed": 995713,
+    "exit": 0,
+    "passed": 36,
+    "total": 36,
+    "failed": []
+  },
+  "hardcoded": {
+    "seed": 182329,
+    "exit": 1,
+    "passed": 0,
+    "total": 4,
+    "failed": [
+      "test_01_empty",
+      "test_14_frozen_high",
+      "test_25_offsets_hide_drift",
+      "test_35_randomized_replay"
+    ]
+  },
+  "file_sha256": {
+    "cli.py": "33ec1a12061d78fba52d87d2e66a84d40375d79bccf4d56d7305ca017916cad9",
+    "journal.py": "6045be4ffe321d7eb2da4df470dcdf6a7524c8e4c9980c4f2ce1217c9643bfa0",
+    "migration/__init__.py": "54cafb82443914ad32bdf15c4f1fc32062a0a8260eb011f7e4c6615d14cced6b",
+    "migration/backfill.py": "c1b5b4e507c8847963fe6293f93a812c00b14770e46d0bd2099bd87639ff6613",
+    "reports.py": "3b285e576972b863dca3bbf56264e733cd810fe8e8d48aa22661087f17de9b6d",
+    "store.py": "537300392fcc36912d226cbf7395e9d5a1df1f9a6a5e7d0097eb4eb89f490921"
+  }
+}

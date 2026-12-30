@@ -1,0 +1,21 @@
+passed=0/1 seed=382013
+test_28_repair_replay (__main__.Contract.test_28_repair_replay) ... FAIL
+
+======================================================================
+FAIL: test_28_repair_replay (__main__.Contract.test_28_repair_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 264, in test_28_repair_replay
+    self.verify(self.ask('status'),state(2,2,[DAY]))
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: {'cursor': 2, 'days': [], 'done': True, 'high': 2} != {'high': 2, 'cursor': 2, 'done': True, 'days': ['2026-04-02']}
+- {'cursor': 2, 'days': [], 'done': True, 'high': 2}
++ {'cursor': 2, 'days': ['2026-04-02'], 'done': True, 'high': 2}
+?                        ++++++++++++
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.821s
+
+FAILED (failures=1)

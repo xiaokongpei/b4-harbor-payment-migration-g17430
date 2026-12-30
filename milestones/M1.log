@@ -1,0 +1,21 @@
+passed=15/15 seed=382013
+test_01_empty (__main__.Contract.test_01_empty) ... ok
+test_02_preserve_init (__main__.Contract.test_02_preserve_init) ... ok
+test_03_minor_rounding (__main__.Contract.test_03_minor_rounding) ... ok
+test_04_idempotency (__main__.Contract.test_04_idempotency) ... ok
+test_05_reuse_conflict (__main__.Contract.test_05_reuse_conflict) ... ok
+test_06_partial_refund (__main__.Contract.test_06_partial_refund) ... ok
+test_07_over_refund (__main__.Contract.test_07_over_refund) ... ok
+test_08_unknown_parent (__main__.Contract.test_08_unknown_parent) ... ok
+test_09_fx_rejected (__main__.Contract.test_09_fx_rejected) ... ok
+test_10_atomic_batch (__main__.Contract.test_10_atomic_batch) ... ok
+test_11_date (__main__.Contract.test_11_date) ... ok
+test_12_group_order (__main__.Contract.test_12_group_order) ... ok
+test_13_before_begin (__main__.Contract.test_13_before_begin) ... ok
+test_14_frozen_high (__main__.Contract.test_14_frozen_high) ... ok
+test_15_zero_source (__main__.Contract.test_15_zero_source) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 6.867s
+
+OK

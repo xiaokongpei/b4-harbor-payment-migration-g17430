@@ -1,0 +1,23 @@
+passed=0/1 seed=382013
+test_18_page_boundary (__main__.Contract.test_18_page_boundary) ... FAIL
+
+======================================================================
+FAIL: test_18_page_boundary (__main__.Contract.test_18_page_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 179, in test_18_page_boundary
+    self.verify(self.ask('step',limit=2),state(3,3))
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: {'cursor': 2, 'days': [], 'done': False, 'high': 3} != {'high': 3, 'cursor': 3, 'done': True, 'days': []}
+- {'cursor': 2, 'days': [], 'done': False, 'high': 3}
+?            ^                      ^^^^
+
++ {'cursor': 3, 'days': [], 'done': True, 'high': 3}
+?            ^                      ^^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.437s
+
+FAILED (failures=1)

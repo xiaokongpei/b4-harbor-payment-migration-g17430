@@ -1,0 +1,26 @@
+passed=0/1 seed=382013
+test_25_offsets_hide_drift (__main__.Contract.test_25_offsets_hide_drift) ... FAIL
+
+======================================================================
+FAIL: test_25_offsets_hide_drift (__main__.Contract.test_25_offsets_hide_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 237, in test_25_offsets_hide_drift
+    self.verify(self.ask('reconcile'),dict(missing=0,extra=0,changed=2,groups=[[DAY,'USD',0,0]]))
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: {'changed': 0, 'extra': 0, 'groups': [['202[33 chars]': 0} != {'missing': 0, 'extra': 0, 'changed': 2, 'g[33 chars] 0]]}
+- {'changed': 0,
+?             ^
+
++ {'changed': 2,
+?             ^
+
+   'extra': 0,
+   'groups': [['2026-04-02', 'USD', 0, 0]],
+   'missing': 0}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.502s
+
+FAILED (failures=1)

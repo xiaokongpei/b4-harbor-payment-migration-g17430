@@ -1,0 +1,9 @@
+1.04.991.304 I common_perf_print:    sampling time =      11.65 ms
+1.04.991.310 I common_perf_print:    samplers time =       2.67 ms /  3606 tokens
+1.04.991.311 I common_perf_print:        load time =   35818.48 ms
+1.04.991.316 I common_perf_print: prompt eval time =   35809.18 ms /  3428 tokens (   10.45 ms per token,    95.73 tokens per second)
+1.04.991.321 I common_perf_print:        eval time =    9168.25 ms /   177 runs   (   51.80 ms per token,    19.31 tokens per second)
+1.04.991.322 I common_perf_print:       total time =   45003.91 ms /  3605 tokens
+1.04.991.323 I common_perf_print: unaccounted time =      14.83 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+1.04.991.323 I common_perf_print:    graphs reused =        175
+1.04.991.328 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)

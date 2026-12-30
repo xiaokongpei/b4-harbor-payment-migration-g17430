@@ -1,0 +1,18 @@
+passed=0/1 seed=382013
+test_31_bad_route (__main__.Contract.test_31_bad_route) ... FAIL
+
+======================================================================
+FAIL: test_31_bad_route (__main__.Contract.test_31_bad_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 289, in test_31_bad_route
+    self.ask('route',2,days=days)
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 0 != 2 : route {"cursor": 2, "days": ["2026-04-02", "2026-04-02"], "done": true, "high": 2}
+ 
+
+----------------------------------------------------------------------
+Ran 1 test in 0.422s
+
+FAILED (failures=1)

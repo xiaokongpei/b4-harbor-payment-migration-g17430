@@ -1,0 +1,2 @@
+# Zero pip packages. CPython 3.12 and its bundled SQLite are pinned by
+# the python:3.12-slim manifest digest in Dockerfile. No network at runtime.

@@ -1,0 +1,55 @@
+passed=0/4 seed=182329
+test_01_empty (__main__.Contract.test_01_empty) ... FAIL
+test_14_frozen_high (__main__.Contract.test_14_frozen_high) ... FAIL
+test_25_offsets_hide_drift (__main__.Contract.test_25_offsets_hide_drift) ... ERROR
+test_35_randomized_replay (__main__.Contract.test_35_randomized_replay) ... FAIL
+
+======================================================================
+ERROR: test_25_offsets_hide_drift (__main__.Contract.test_25_offsets_hide_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 236, in test_25_offsets_hide_drift
+    self.sql('UPDATE book_20260402 SET cents=cents+CASE seq WHEN 1 THEN 1 ELSE -1 END')
+  File "/judge/tests/test_outputs.py", line 80, in sql
+    result=conn.execute(q).fetchall()
+           ^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: book_20260402
+
+======================================================================
+FAIL: test_01_empty (__main__.Contract.test_01_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 91, in test_01_empty
+    self.verify(self.ask('report'),[])
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: {'ok': True} != []
+
+======================================================================
+FAIL: test_14_frozen_high (__main__.Contract.test_14_frozen_high)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 146, in test_14_frozen_high
+    self.verify(self.ask('begin'),state(2))
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: {'ok': True} != {'high': 2, 'cursor': 0, 'done': False, 'days': []}
+- {'ok': True}
++ {'cursor': 0, 'days': [], 'done': False, 'high': 2}
+
+======================================================================
+FAIL: test_35_randomized_replay (__main__.Contract.test_35_randomized_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 335, in test_35_randomized_replay
+    self.verify(self.post(*records[::-1]),{'inserted':0})
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: {'ok': True} != {'inserted': 0}
+- {'ok': True}
++ {'inserted': 0}
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.214s
+
+FAILED (failures=3, errors=1)

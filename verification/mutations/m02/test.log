@@ -1,0 +1,28 @@
+passed=0/1 seed=382013
+test_15_zero_source (__main__.Contract.test_15_zero_source) ... FAIL
+
+======================================================================
+FAIL: test_15_zero_source (__main__.Contract.test_15_zero_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 156, in test_15_zero_source
+    self.verify(self.sql("SELECT count(*) FROM sqlite_schema WHERE name='book_20260402' AND type='table'"),[(1,)])
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: Lists differ: [(0,)] != [(1,)]
+
+First differing element 0:
+(0,)
+(1,)
+
+- [(0,)]
+?   ^
+
++ [(1,)]
+?   ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.344s
+
+FAILED (failures=1)

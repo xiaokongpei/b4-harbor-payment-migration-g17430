@@ -1,0 +1,24 @@
+passed=0/1 seed=382013
+test_19_parallel_page (__main__.Contract.test_19_parallel_page) ... FAIL
+
+======================================================================
+FAIL: test_19_parallel_page (__main__.Contract.test_19_parallel_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 187, in test_19_parallel_page
+    self.verify(sorted(r['cursor'] for r in result),[5,10])
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: Lists differ: [6, 12] != [5, 10]
+
+First differing element 0:
+6
+5
+
+- [6, 12]
++ [5, 10]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.345s
+
+FAILED (failures=1)

@@ -1,0 +1,12 @@
+passed=6/6 seed=382013
+test_24_partial_difference (__main__.Contract.test_24_partial_difference) ... ok
+test_25_offsets_hide_drift (__main__.Contract.test_25_offsets_hide_drift) ... ok
+test_26_parent_identity (__main__.Contract.test_26_parent_identity) ... ok
+test_27_extra_and_missing (__main__.Contract.test_27_extra_and_missing) ... ok
+test_28_repair_replay (__main__.Contract.test_28_repair_replay) ... ok
+test_29_atomic_repair (__main__.Contract.test_29_atomic_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.499s
+
+OK

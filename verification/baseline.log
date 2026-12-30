@@ -1,0 +1,17 @@
+test_calendar (test_v1.History.test_calendar) ... ok
+test_conflict (test_v1.History.test_conflict) ... ok
+test_currency (test_v1.History.test_currency) ... ok
+test_empty (test_v1.History.test_empty) ... ok
+test_limit (test_v1.History.test_limit) ... ok
+test_missing (test_v1.History.test_missing) ... ok
+test_prices (test_v1.History.test_prices) ... ok
+test_refund (test_v1.History.test_refund) ... ok
+test_reopen (test_v1.History.test_reopen) ... ok
+test_repeat (test_v1.History.test_repeat) ... ok
+test_rollback (test_v1.History.test_rollback) ... ok
+test_sorted (test_v1.History.test_sorted) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.039s
+
+OK

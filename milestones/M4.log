@@ -1,0 +1,13 @@
+passed=7/7 seed=382013
+test_30_route_barrier (__main__.Contract.test_30_route_barrier) ... ok
+test_31_bad_route (__main__.Contract.test_31_bad_route) ... ok
+test_32_canary (__main__.Contract.test_32_canary) ... ok
+test_33_full_future (__main__.Contract.test_33_full_future) ... ok
+test_34_rollback (__main__.Contract.test_34_rollback) ... ok
+test_35_randomized_replay (__main__.Contract.test_35_randomized_replay) ... ok
+test_36_live_100k (__main__.Contract.test_36_live_100k) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 18.127s
+
+OK

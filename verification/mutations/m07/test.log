@@ -1,0 +1,23 @@
+passed=0/1 seed=382013
+test_20_trigger_rollback (__main__.Contract.test_20_trigger_rollback) ... FAIL
+
+======================================================================
+FAIL: test_20_trigger_rollback (__main__.Contract.test_20_trigger_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 196, in test_20_trigger_rollback
+    self.verify(self.ask('status'),state(3,1))
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: {'cursor': 3, 'days': [], 'done': True, 'high': 3} != {'high': 3, 'cursor': 1, 'done': False, 'days': []}
+- {'cursor': 3, 'days': [], 'done': True, 'high': 3}
+?            ^                      ^^^
+
++ {'cursor': 1, 'days': [], 'done': False, 'high': 3}
+?            ^                      ^^^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.511s
+
+FAILED (failures=1)

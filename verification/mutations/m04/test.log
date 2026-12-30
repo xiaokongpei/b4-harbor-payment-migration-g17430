@@ -1,0 +1,18 @@
+passed=0/1 seed=382013
+test_17_invalid_page (__main__.Contract.test_17_invalid_page) ... FAIL
+
+======================================================================
+FAIL: test_17_invalid_page (__main__.Contract.test_17_invalid_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 172, in test_17_invalid_page
+    self.ask('step',2,limit=n)
+  File "/judge/tests/test_outputs.py", line 66, in ask
+    self.assertEqual(cp.returncode,rc,op+' '+cp.stdout[:140]+' '+cp.stderr[-180:])
+AssertionError: 0 != 2 : step {"cursor": 0, "days": [], "done": false, "high": 1}
+ 
+
+----------------------------------------------------------------------
+Ran 1 test in 0.334s
+
+FAILED (failures=1)

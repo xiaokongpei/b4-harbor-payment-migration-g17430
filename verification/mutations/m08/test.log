@@ -1,0 +1,24 @@
+passed=0/1 seed=382013
+test_21_online_rollback (__main__.Contract.test_21_online_rollback) ... FAIL
+
+======================================================================
+FAIL: test_21_online_rollback (__main__.Contract.test_21_online_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 205, in test_21_online_rollback
+    self.verify(self.sql('SELECT event FROM journal'),[('a',)])
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: Lists differ: [('a',), ('b',)] != [('a',)]
+
+First list contains 1 additional elements.
+First extra element 1:
+('b',)
+
+- [('a',), ('b',)]
++ [('a',)]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.438s
+
+FAILED (failures=1)

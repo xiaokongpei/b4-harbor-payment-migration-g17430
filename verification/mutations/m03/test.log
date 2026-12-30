@@ -1,0 +1,23 @@
+passed=0/1 seed=382013
+test_16_sparse_ids (__main__.Contract.test_16_sparse_ids) ... FAIL
+
+======================================================================
+FAIL: test_16_sparse_ids (__main__.Contract.test_16_sparse_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/judge/tests/test_outputs.py", line 164, in test_16_sparse_ids
+    self.verify(self.ask('step',limit=2),state(30,11))
+  File "/judge/tests/test_outputs.py", line 57, in verify
+    self.assertEqual(actual,expected)
+AssertionError: {'cursor': 2, 'days': [], 'done': False, 'high': 30} != {'high': 30, 'cursor': 11, 'done': False, 'days': []}
+- {'cursor': 2, 'days': [], 'done': False, 'high': 30}
+?            ^
+
++ {'cursor': 11, 'days': [], 'done': False, 'high': 30}
+?            ^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.341s
+
+FAILED (failures=1)

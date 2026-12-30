@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "id": "M1",
+      "name": "Source boundary",
+      "goal": "Preserve the old API and freeze a restartable upper bound",
+      "depends_on": [],
+      "tests": "1-15",
+      "checkpoint": "milestones/check_m1.py",
+      "input": "legacy service",
+      "output": "M1/results.json"
+    },
+    {
+      "id": "M2",
+      "name": "Online copy",
+      "goal": "Advance pages atomically and mirror late writes",
+      "depends_on": [
+        "M1"
+      ],
+      "tests": "16-23",
+      "checkpoint": "milestones/check_m2.py",
+      "input": "synthetic payments",
+      "output": "M2/results.json"
+    },
+    {
+      "id": "M3",
+      "name": "Reconciliation",
+      "goal": "Detect and correct row drift with rollback on failure",
+      "depends_on": [
+        "M2"
+      ],
+      "tests": "24-29",
+      "checkpoint": "milestones/check_m3.py",
+      "input": "existing SQLite state",
+      "output": "M3/results.json"
+    },
+    {
+      "id": "M4",
+      "name": "Cutover",
+      "goal": "Prove canary scope, rollback and full-scale replay",
+      "depends_on": [
+        "M3"
+      ],
+      "tests": "30-36",
+      "checkpoint": "milestones/check_m4.py",
+      "input": "existing SQLite state",
+      "output": "M4/results.json"
+    }
+  ],
+  "edges": [
+    [
+      "M1",
+      "M2"
+    ],
+    [
+      "M2",
+      "M3"
+    ],
+    [
+      "M3",
+      "M4"
+    ]
+  ]
+}
